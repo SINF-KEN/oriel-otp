@@ -1794,7 +1794,7 @@
 			repositoryURL = "https://github.com/Yubico/yubikit-swift";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 1.4.0;
+				minimumVersion = 1.5.0;
 			};
 		};
 		E17E0000000000000000A001 /* XCRemoteSwiftPackageReference "swift-sodium" */ = {
@@ -1802,7 +1802,7 @@
 			repositoryURL = "https://github.com/jedisct1/swift-sodium";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 0.11.0;
+				minimumVersion = 0.12.0;
 			};
 		};
 		E17E0000000000000000B001 /* XCRemoteSwiftPackageReference "BigInt" */ = {
