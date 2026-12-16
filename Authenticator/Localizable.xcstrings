@@ -115,6 +115,122 @@
       },
       "shouldTranslate" : false
     },
+    "A secret on a YubiKey can't be copied off it. These accounts are in Ente Auth or on this device, and a YubiKey can hold them." : {
+      "comment" : "Account check-up section footer",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ein Geheimnis auf einem YubiKey kann nicht von ihm kopiert werden. Diese Konten sind in Ente Auth oder auf diesem Gerät, und ein YubiKey kann sie speichern."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Un secret sur une YubiKey ne peut pas en être copié. Ces comptes sont dans Ente Auth ou sur cet appareil, et une YubiKey peut les contenir."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "YubiKey上のシークレットは外部にコピーできません。これらのアカウントはEnte Authまたはこのデバイスにあり、YubiKeyに保存できます。"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tajný kľúč na YubiKey sa z neho nedá skopírovať. Tieto účty sú v Ente Auth alebo v tomto zariadení a YubiKey ich dokáže uchovať."
+          }
+        }
+      }
+    },
+    "Account Check-Up" : {
+      "comment" : "Account check-up title",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Konten-Check"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vérification des comptes"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "アカウントチェック"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kontrola účtov"
+          }
+        }
+      }
+    },
+    "Account Check-Up…" : {
+      "comment" : "Account list setting button",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Konten-Check…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vérification des comptes…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "アカウントチェック…"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kontrola účtov…"
+          }
+        }
+      }
+    },
+    "Account List" : {
+      "comment" : "Settings section",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kontenliste"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Liste des comptes"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "アカウントリスト"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zoznam účtov"
+          }
+        }
+      }
+    },
     "Accounts restored: %lld" : {
       "comment" : "Backup restore result. The placeholder is a number.",
       "localizations" : {
@@ -256,6 +372,93 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Už v tomto zariadení: %lld"
+          }
+        }
+      }
+    },
+    "Another app already uses %@. Quit it or change its shortcut, then turn Quick Copy off and on." : {
+      "comment" : "Mac setting footer. The placeholder is a keyboard shortcut, e.g. ⌥⌘O.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eine andere App verwendet bereits %@. Beende sie oder ändere ihr Tastenkürzel und schalte die Schnellkopie dann aus und wieder ein."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Une autre app utilise déjà %@. Quittez-la ou changez son raccourci, puis désactivez et réactivez la copie rapide."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "別のアプリがすでに%@を使用しています。そのアプリを終了するかショートカットを変更してから、クイックコピーをオフにしてもう一度オンにしてください。"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Iná aplikácia už používa %@. Ukončite ju alebo zmeňte jej skratku a potom rýchle kopírovanie vypnite a znova zapnite."
+          }
+        }
+      }
+    },
+    "Ask for %@ to Copy" : {
+      "comment" : "Menu. The placeholder is Face ID, Touch ID, Optic ID, Device passcode or Mac password.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zum Kopieren nach %@ fragen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Demander %@ pour copier"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "コピー時に%@を要求"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Na kopírovanie vyžadovať %@"
+          }
+        }
+      }
+    },
+    "Ask for this before showing or copying the code for %@." : {
+      "comment" : "Face ID or Touch ID prompt when protecting an account. The placeholder is the account's name.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vor dem Anzeigen oder Kopieren des Codes für %@ danach fragen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Demander ceci avant d’afficher ou de copier le code de %@."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@のコードを表示またはコピーする前に確認します。"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pýtať sa na toto pred zobrazením alebo skopírovaním kódu pre %@."
           }
         }
       }
@@ -463,6 +666,136 @@
         }
       }
     },
+    "Copied. A new code comes in %lld seconds." : {
+      "comment" : "Toast after copying a code that is about to change. The placeholder is a number of seconds, 5 or less.",
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Kopiert. In %lld Sekunde kommt ein neuer Code."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Kopiert. In %lld Sekunden kommt ein neuer Code."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Copied. A new code comes in %lld second."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Copied. A new code comes in %lld seconds."
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Copié. Un nouveau code arrive dans %lld seconde."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Copié. Un nouveau code arrive dans %lld secondes."
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "コピーしました。%lld 秒後に新しいコードになります。"
+                }
+              }
+            }
+          }
+        },
+        "sk" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Skopírované. Nový kód príde o %lld sekundu."
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Skopírované. Nový kód príde o %lld sekundy."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Skopírované. Nový kód príde o %lld sekundy."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Skopírované. Nový kód príde o %lld sekúnd."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Could Be on Your YubiKey" : {
+      "comment" : "Account check-up section",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Könnte auf deinem YubiKey sein"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pourraient être sur votre YubiKey"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "YubiKeyに保存できるアカウント"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mohli by byť na vašom YubiKey"
+          }
+        }
+      }
+    },
     "Couldn't be read: %lld" : {
       "comment" : "Backup restore result. The placeholder is a number of accounts.",
       "localizations" : {
@@ -517,6 +850,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Záloha sa dešifruje. Môže to trvať niekoľko sekúnd."
+          }
+        }
+      }
+    },
+    "Don't Require Touch" : {
+      "comment" : "Menu for a YubiKey account",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keine Berührung verlangen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ne plus exiger le toucher"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "タッチを不要にする"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nevyžadovať dotyk"
           }
         }
       }
@@ -1476,7 +1838,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ein YubiKey gibt seine Konten nie wieder heraus, daher kann es später nicht zu Ente Auth kopiert werden. Wählen Sie „YubiKey und Ente Auth“, um es an beiden Orten zu behalten."
+            "value" : "Ein YubiKey gibt seine Konten nie wieder heraus, daher kann es später nicht zu Ente Auth kopiert werden. Wähle „YubiKey und Ente Auth“, um es an beiden Orten zu behalten."
           }
         },
         "fr" : {
@@ -1505,7 +1867,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ein YubiKey gibt seine Konten nie wieder heraus, daher kann dieses Konto nicht zu Ente Auth kopiert werden. Um ein Konto an beiden Orten zu behalten, fügen Sie es erneut hinzu und wählen Sie „YubiKey und Ente Auth“."
+            "value" : "Ein YubiKey gibt seine Konten nie wieder heraus, daher kann dieses Konto nicht zu Ente Auth kopiert werden. Um ein Konto an beiden Orten zu behalten, füge es erneut hinzu und wähle „YubiKey und Ente Auth“."
           }
         },
         "fr" : {
@@ -1528,31 +1890,31 @@
         }
       }
     },
-    "A copy of your time-based Ente Auth accounts is kept on your Apple Watch, so it can show codes without your iPhone. The accounts on the watch are updated each time you sync, and deleted when you turn this off or sign out." : {
-      "comment" : "Ente sync Apple Watch toggle footer",
+    "A copy of your time-based accounts on this iPhone and in Ente Auth is kept on your Apple Watch, so it can show codes without your iPhone. Accounts on your YubiKey can't be shown. The copy is updated when your accounts change, and deleted when you turn this off." : {
+      "comment" : "Apple Watch setting footer",
       "localizations" : {
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eine Kopie deiner zeitbasierten Ente-Auth-Konten wird auf deiner Apple Watch gespeichert, damit sie Codes ohne dein iPhone anzeigen kann. Die Konten auf der Watch werden bei jeder Synchronisierung aktualisiert und gelöscht, wenn du dies ausschaltest oder dich abmeldest."
+            "state" : "needs_review",
+            "value" : "Eine Kopie deiner zeitbasierten Konten auf diesem iPhone und in Ente Auth wird auf deiner Apple Watch gespeichert, damit sie Codes ohne dein iPhone anzeigen kann. Konten auf deinem YubiKey können nicht angezeigt werden. Die Kopie wird aktualisiert, wenn sich deine Konten ändern, und gelöscht, wenn du dies ausschaltest."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Une copie de vos comptes Ente Auth basés sur le temps est conservée sur votre Apple Watch, pour qu’elle affiche les codes sans votre iPhone. Les comptes de la montre sont mis à jour à chaque synchronisation et supprimés quand vous désactivez cette option ou vous déconnectez."
+            "state" : "needs_review",
+            "value" : "Une copie de vos comptes basés sur le temps sur cet iPhone et dans Ente Auth est conservée sur votre Apple Watch, pour qu’elle affiche les codes sans votre iPhone. Les comptes de votre YubiKey ne peuvent pas être affichés. La copie est mise à jour quand vos comptes changent, et supprimée quand vous désactivez cette option."
           }
         },
         "ja" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "時間ベースの Ente Auth アカウントのコピーが Apple Watch に保存され、iPhone がなくてもコードを表示できます。ウォッチ上のアカウントは同期のたびに更新され、この設定をオフにするかサインアウトすると削除されます。"
+            "state" : "needs_review",
+            "value" : "この iPhone と Ente Auth にある時間ベースのアカウントのコピーが Apple Watch に保存され、iPhone がなくてもコードを表示できます。YubiKey 上のアカウントは表示できません。コピーはアカウントが変わると更新され、この設定をオフにすると削除されます。"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kópia vašich časových účtov Ente Auth sa uloží v Apple Watch, aby mohli zobrazovať kódy aj bez iPhonu. Účty v hodinkách sa aktualizujú pri každej synchronizácii a vymažú sa, keď toto vypnete alebo sa odhlásite."
+            "state" : "needs_review",
+            "value" : "Kópia vašich časových účtov v tomto iPhone a v Ente Auth sa uloží v Apple Watch, aby mohli zobrazovať kódy aj bez iPhonu. Účty na vašom YubiKey sa zobraziť nedajú. Kópia sa aktualizuje, keď sa vaše účty zmenia, a vymaže sa, keď toto vypnete."
           }
         }
       }
@@ -1940,7 +2302,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Konten auf den Servern von Ente können hier nicht erstellt werden. Erstellen Sie eines in den Apps von Ente oder verwenden Sie einen selbst gehosteten Server."
+            "value" : "Konten auf den Servern von Ente können hier nicht erstellt werden. Erstelle eines in den Apps von Ente oder verwende einen selbst gehosteten Server."
           }
         },
         "fr" : {
@@ -2027,7 +2389,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Konten auf dem YubiKey werden von ihm gelöscht. Konten in Ente Auth werden auf allen Ihren Geräten in den Papierkorb verschoben, aus dem die Ente-Auth-App sie wiederherstellen kann."
+            "value" : "Konten auf dem YubiKey werden von ihm gelöscht. Konten in Ente Auth werden auf allen deinen Geräten in den Papierkorb verschoben, aus dem die Ente-Auth-App sie wiederherstellen kann."
           }
         },
         "fr" : {
@@ -2085,7 +2447,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sofern konfiguriert, erfordern (OATH) Konten in dieser App eine zusätzliche Berührung des YubiKeys um den OTP Code zu berechnen. Mit dieser Einstellung kannst Du diese Einstellung deaktivieren und die Anzahl an erforderlichen Berührungen reduzieren."
+            "value" : "Sofern konfiguriert, erfordern (OATH) Konten in dieser App eine zusätzliche Berührung des YubiKeys um den OTP Code zu berechnen. Mit dieser Einstellung kannst du diese Einstellung deaktivieren und die Anzahl an erforderlichen Berührungen reduzieren."
           }
         },
         "fr" : {
@@ -2528,35 +2890,6 @@
         }
       }
     },
-    "Add to Ente Auth" : {
-      "comment" : "Main view menu item, and the add account title when adding to Ente Auth only",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zu Ente Auth hinzufügen"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ajouter à Ente Auth"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ente Authに追加"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pridať do Ente Auth"
-          }
-        }
-      }
-    },
     "Add website" : {
       "comment" : "AutoFill websites button",
       "localizations" : {
@@ -2838,7 +3171,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Alle Konten sind auf dem neuen Server, und dieses Gerät synchronisiert jetzt damit. Sie sind weiterhin auf %@. Prüfen Sie, ob Ihre Codes funktionieren, bevor Sie sie dort löschen, und melden Sie sich auf Ihren anderen Geräten beim neuen Server an."
+            "value" : "Alle Konten sind auf dem neuen Server, und dieses Gerät synchronisiert jetzt damit. Sie sind weiterhin auf %@. Prüfe, ob deine Codes funktionieren, bevor du sie dort löschst, und melde dich auf deinen anderen Geräten beim neuen Server an."
           }
         },
         "fr" : {
@@ -3041,7 +3374,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sie nutzen bereits Ente Auth? Wählen Sie „Ablage“ > „Mit Ente Auth synchronisieren“, melden Sie sich an und wählen Sie die Konten aus, die auf Ihren YubiKey sollen.\n\nMit „Angemeldet bleiben“ werden Ihre Ente-Auth-Konten auch hier angezeigt, und Ihre Änderungen werden in Ente Auth gespeichert. Ihre Ente-Auth-Daten werden auf diesem Mac entschlüsselt."
+            "value" : "Du nutzt schon Ente Auth? Wähle „Ablage“ > „Mit Ente Auth synchronisieren“, melde dich an und wähle die Konten aus, die auf deinen YubiKey sollen.\n\nMit „Angemeldet bleiben“ werden deine Ente-Auth-Konten auch hier angezeigt, und deine Änderungen werden in Ente Auth gespeichert. Deine Ente-Auth-Daten werden auf diesem Mac entschlüsselt."
           }
         },
         "fr" : {
@@ -3208,60 +3541,60 @@
         }
       }
     },
-    "Asked for when the app opens or comes back from the background. A forgotten code or password can't be recovered: delete the app, then your accounts are on your YubiKey and in Ente Auth." : {
+    "Asked for when the app opens or comes back from the background. A forgotten code or password can't be recovered: the only way back in is to delete the app, which deletes the accounts saved to This device. Accounts on a YubiKey or in Ente Auth stay there." : {
       "comment" : "App lock settings footer",
       "localizations" : {
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wird abgefragt, wenn die App geöffnet wird oder aus dem Hintergrund zurückkehrt. Ein vergessener Code oder ein vergessenes Passwort lässt sich nicht wiederherstellen: Lösche die App, Deine Konten bleiben auf Deinem YubiKey und in Ente Auth."
+            "state" : "needs_review",
+            "value" : "Wird abgefragt, wenn die App geöffnet wird oder aus dem Hintergrund zurückkehrt. Ein vergessener Code oder ein vergessenes Passwort lässt sich nicht wiederherstellen: Der einzige Weg zurück ist, die App zu löschen, wodurch die unter „Dieses Gerät“ gespeicherten Konten gelöscht werden. Konten auf einem YubiKey oder in Ente Auth bleiben dort."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Demandé à l’ouverture de l’app ou à son retour au premier plan. Un code ou un mot de passe oublié ne peut pas être récupéré : supprimez l’app, vos comptes restent sur votre YubiKey et dans Ente Auth."
+            "state" : "needs_review",
+            "value" : "Demandé à l’ouverture de l’app ou à son retour au premier plan. Un code ou un mot de passe oublié ne peut pas être récupéré : le seul moyen d’y revenir est de supprimer l’app, ce qui supprime les comptes enregistrés sur « Cet appareil ». Les comptes sur une YubiKey ou dans Ente Auth y restent."
           }
         },
         "ja" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "アプリを開いたとき、またはバックグラウンドから戻ったときに求められます。忘れたコードやパスワードは復元できません。アプリを削除してください。アカウントはYubiKeyとEnte Authに残っています。"
+            "state" : "needs_review",
+            "value" : "アプリを開いたとき、またはバックグラウンドから戻ったときに求められます。忘れたコードやパスワードは復元できません。元に戻すにはアプリを削除するしかなく、「このデバイス」に保存したアカウントも削除されます。YubiKeyやEnte Authのアカウントはそのまま残ります。"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vyžaduje sa pri otvorení aplikácie alebo pri návrate z pozadia. Zabudnutý kód alebo heslo sa nedá obnoviť: odstráňte aplikáciu, vaše účty zostanú na YubiKey a v Ente Auth."
+            "state" : "needs_review",
+            "value" : "Vyžaduje sa pri otvorení aplikácie alebo pri návrate z pozadia. Zabudnutý kód alebo heslo sa nedá obnoviť: jediná cesta späť je odstrániť aplikáciu, čím sa odstránia účty uložené v „Toto zariadenie“. Účty na YubiKey alebo v Ente Auth tam zostanú."
           }
         }
       }
     },
-    "Asked for when the app opens, the screen locks or the Mac sleeps. A forgotten code or password can't be recovered: delete the app, then your accounts are on your YubiKey and in Ente Auth." : {
+    "Asked for when the app opens, the screen locks or the Mac sleeps. A forgotten code or password can't be recovered: the only way back in is to delete the app, which deletes the accounts saved to This device. Accounts on a YubiKey or in Ente Auth stay there." : {
       "comment" : "Mac app lock settings footer",
       "localizations" : {
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wird abgefragt, wenn die App geöffnet wird, der Bildschirm gesperrt wird oder der Mac in den Ruhezustand wechselt. Ein vergessener Code oder ein vergessenes Passwort lässt sich nicht wiederherstellen: Lösche die App, Deine Konten bleiben auf Deinem YubiKey und in Ente Auth."
+            "state" : "needs_review",
+            "value" : "Wird abgefragt, wenn die App geöffnet wird, der Bildschirm gesperrt wird oder der Mac in den Ruhezustand wechselt. Ein vergessener Code oder ein vergessenes Passwort lässt sich nicht wiederherstellen: Der einzige Weg zurück ist, die App zu löschen, wodurch die unter „Dieses Gerät“ gespeicherten Konten gelöscht werden. Konten auf einem YubiKey oder in Ente Auth bleiben dort."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Demandé à l’ouverture de l’app, au verrouillage de l’écran ou à la mise en veille du Mac. Un code ou un mot de passe oublié ne peut pas être récupéré : supprimez l’app, vos comptes restent sur votre YubiKey et dans Ente Auth."
+            "state" : "needs_review",
+            "value" : "Demandé à l’ouverture de l’app, au verrouillage de l’écran ou à la mise en veille du Mac. Un code ou un mot de passe oublié ne peut pas être récupéré : le seul moyen d’y revenir est de supprimer l’app, ce qui supprime les comptes enregistrés sur « Cet appareil ». Les comptes sur une YubiKey ou dans Ente Auth y restent."
           }
         },
         "ja" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "アプリを開いたとき、画面がロックされたとき、Macがスリープしたときに求められます。忘れたコードやパスワードは復元できません。アプリを削除してください。アカウントはYubiKeyとEnte Authに残っています。"
+            "state" : "needs_review",
+            "value" : "アプリを開いたとき、画面がロックされたとき、Macがスリープしたときに求められます。忘れたコードやパスワードは復元できません。元に戻すにはアプリを削除するしかなく、「このデバイス」に保存したアカウントも削除されます。YubiKeyやEnte Authのアカウントはそのまま残ります。"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vyžaduje sa pri otvorení aplikácie, uzamknutí obrazovky alebo uspaní Macu. Zabudnutý kód alebo heslo sa nedá obnoviť: odstráňte aplikáciu, vaše účty zostanú na YubiKey a v Ente Auth."
+            "state" : "needs_review",
+            "value" : "Vyžaduje sa pri otvorení aplikácie, uzamknutí obrazovky alebo uspaní Macu. Zabudnutý kód alebo heslo sa nedá obnoviť: jediná cesta späť je odstrániť aplikáciu, čím sa odstránia účty uložené v „Toto zariadenie“. Účty na YubiKey alebo v Ente Auth tam zostanú."
           }
         }
       }
@@ -3979,7 +4312,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Wählen Sie „Eigener Server“, wenn Sie Ente selbst betreiben."
+            "value" : "Wähle „Eigener Server“, wenn du Ente selbst betreibst."
           }
         },
         "fr" : {
@@ -4064,7 +4397,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lösche die auf diesem Gerät gespeicherten Passwörter. Dadurch wirst Du bei der nächsten Verwendung eines passwortgeschützten YubiKeys nach dem dazugehörigen Passwort gefragt."
+            "value" : "Lösche die auf diesem Gerät gespeicherten Passwörter. Dadurch wirst du bei der nächsten Verwendung eines passwortgeschützten YubiKeys nach dem dazugehörigen Passwort gefragt."
           }
         },
         "fr" : {
@@ -4666,35 +4999,6 @@
         }
       }
     },
-    "Copies the code of an account on your YubiKey to the clipboard. The YubiKey has to be plugged in." : {
-      "comment" : "Shortcuts action description",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kopiert den Code eines Kontos auf Ihrem YubiKey in die Zwischenablage. Der YubiKey muss angeschlossen sein."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copie dans le presse-papiers le code d’un compte de votre YubiKey. La YubiKey doit être branchée."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "YubiKey上のアカウントのコードをクリップボードにコピーします。YubiKeyを接続しておく必要があります。"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Skopíruje kód účtu z vášho YubiKey do schránky. YubiKey musí byť pripojený."
-          }
-        }
-      }
-    },
     "Copies the code of an account to the clipboard." : {
       "comment" : "Shortcuts action description",
       "localizations" : {
@@ -4749,6 +5053,93 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Skopíruje kód účtu do schránky. Účty na YubiKey fungujú, kým je pripojený."
+          }
+        }
+      }
+    },
+    "Copy %@" : {
+      "comment" : "Voice Control name for the code in an account row, e.g. Copy GitHub",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ kopieren"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copier %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@をコピー"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopírovať %@"
+          }
+        }
+      }
+    },
+    "Copy code %@" : {
+      "comment" : "Voice Control name for the code in an account row, e.g. Copy code GitHub",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code %@ kopieren"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copier code %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コード %@ をコピー"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopírovať kód %@"
+          }
+        }
+      }
+    },
+    "Copy code for %@" : {
+      "comment" : "Voice Control and Switch Control name of the code in an account row, e.g. Copy code for GitHub",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code für %@ kopieren"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copier le code de %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@のコードをコピー"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopírovať kód pre %@"
           }
         }
       }
@@ -4991,7 +5382,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ihre Konten werden kopiert. Lassen Sie die App geöffnet, bis der Vorgang abgeschlossen ist."
+            "value" : "Deine Konten werden kopiert. Lass die App geöffnet, bis der Vorgang abgeschlossen ist."
           }
         },
         "fr" : {
@@ -5274,7 +5665,6 @@
       }
     },
     "Data to String conversion error" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -5300,7 +5690,8 @@
             "value" : "Chyba prevodu údajov na reťazec"
           }
         }
-      }
+      },
+      "comment" : "Keychain error"
     },
     "Decryption failed" : {
       "comment" : "PIV extension decryption failed error message",
@@ -5669,7 +6060,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ihr Konto auf %@ löschen?"
+            "value" : "Dein Konto auf %@ löschen?"
           }
         },
         "fr" : {
@@ -5727,7 +6118,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Beim Löschen des Kontos werden es und alle seine Ente Auth-Konten von Ihrem Server entfernt. Geben Sie sein Passwort ein, um zu bestätigen, dass es Ihnen gehört. Ihr Passwort verlässt dieses Gerät nie."
+            "value" : "Beim Löschen des Kontos werden es und alle seine Ente-Auth-Konten von deinem Server entfernt. Gib sein Passwort ein, um zu bestätigen, dass es dir gehört. Dein Passwort verlässt dieses Gerät nie."
           }
         },
         "fr" : {
@@ -5898,7 +6289,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Deaktivierung von Yubico OTP verhindert, dass der YubiKey als Tastatur angezeigt wird. Wenn Du Yubico OTP nicht verwendest, ist dies die empfohlene Lösung. Dies kann auf der Einstellungsseite wieder aktiviert werden."
+            "value" : "Die Deaktivierung von Yubico OTP verhindert, dass der YubiKey als Tastatur angezeigt wird. Wenn du Yubico OTP nicht verwendest, ist dies die empfohlene Lösung. Dies kann auf der Einstellungsseite wieder aktiviert werden."
           }
         },
         "fr" : {
@@ -6130,7 +6521,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ente hat diese Sitzung beendet. Öffnen Sie „Mit Ente Auth synchronisieren“ und geben Sie Ihr Passwort ein, um wieder zu synchronisieren."
+            "value" : "Ente hat diese Sitzung beendet. Öffne „Mit Ente Auth synchronisieren“ und gib dein Passwort ein, um wieder zu synchronisieren."
           }
         },
         "fr" : {
@@ -6507,7 +6898,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Geben Sie den an %@ gesendeten Bestätigungscode ein. Ohne E-Mail auf Ihrem Server steht er im Protokoll des Servers."
+            "value" : "Gib den an %@ gesendeten Bestätigungscode ein. Ohne E-Mail auf deinem Server steht er im Protokoll des Servers."
           }
         },
         "fr" : {
@@ -6536,7 +6927,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gib Deinen Code der App-Sperre ein, um Deine Konten zu sichern"
+            "value" : "Gib deinen Code der App-Sperre ein, um deine Konten zu sichern"
           }
         },
         "fr" : {
@@ -6559,13 +6950,42 @@
         }
       }
     },
+    "Enter your app lock code to show the QR code" : {
+      "comment" : "Prompt for the app lock code before an account's QR code is shown",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib deinen Code der App-Sperre ein, um den QR-Code anzuzeigen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saisissez le code du verrouillage de l'app pour afficher le code QR"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QRコードを表示するにはアプリロックのコードを入力してください"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zadajte kód zámku aplikácie na zobrazenie QR kódu"
+          }
+        }
+      }
+    },
     "Enter your app lock password to back up your accounts" : {
       "comment" : "Backup prompt for the app lock password",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gib Dein Passwort der App-Sperre ein, um Deine Konten zu sichern"
+            "value" : "Gib dein Passwort der App-Sperre ein, um deine Konten zu sichern"
           }
         },
         "fr" : {
@@ -6588,13 +7008,42 @@
         }
       }
     },
+    "Enter your app lock password to show the QR code" : {
+      "comment" : "Prompt for the app lock password before an account's QR code is shown",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib dein Passwort der App-Sperre ein, um den QR-Code anzuzeigen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saisissez le mot de passe du verrouillage de l'app pour afficher le code QR"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QRコードを表示するにはアプリロックのパスワードを入力してください"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zadajte heslo zámku aplikácie na zobrazenie QR kódu"
+          }
+        }
+      }
+    },
     "Enter your code" : {
       "comment" : "App lock screen prompt",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gib Deinen Code ein"
+            "value" : "Gib deinen Code ein"
           }
         },
         "fr" : {
@@ -6623,7 +7072,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gib Deinen aktuellen Code ein"
+            "value" : "Gib deinen aktuellen Code ein"
           }
         },
         "fr" : {
@@ -6652,7 +7101,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gib Dein aktuelles Passwort ein"
+            "value" : "Gib dein aktuelles Passwort ein"
           }
         },
         "fr" : {
@@ -6681,7 +7130,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gib Dein Passwort ein"
+            "value" : "Gib dein Passwort ein"
           }
         },
         "fr" : {
@@ -6905,7 +7354,6 @@
       }
     },
     "Failed to cast object to Data error" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -6931,7 +7379,8 @@
             "value" : "Chyba pri prevode objektu na údaje"
           }
         }
-      }
+      },
+      "comment" : "Keychain error"
     },
     "Failed to change app icon" : {
       "localizations" : {
@@ -6990,60 +7439,60 @@
         }
       }
     },
-    "Fill in the codes of your time-based Ente Auth accounts in Safari and other apps. Each account is suggested on the websites in its details. Codes of accounts on your YubiKey can't be filled in. If you lock the app, it is unlocked first." : {
+    "Fill in the codes of your time-based accounts in Ente Auth and on this device in Safari and other apps. Each account is suggested on the websites in its details. Codes of accounts on your YubiKey can't be filled in. If you lock the app, it is unlocked first." : {
       "comment" : "Mac AutoFill settings footer",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Setze die Codes Deiner zeitbasierten Ente-Auth-Konten in Safari und anderen Apps ein. Jedes Konto wird auf den Websites in seinen Details vorgeschlagen. Codes von Konten auf Deinem YubiKey können nicht eingesetzt werden. Wenn Du die App sperrst, wird sie zuerst entsperrt."
+            "value" : "Setze die Codes deiner zeitbasierten Konten in Ente Auth und auf diesem Gerät in Safari und anderen Apps ein. Jedes Konto wird auf den Websites in seinen Details vorgeschlagen. Codes von Konten auf deinem YubiKey können nicht eingesetzt werden. Wenn du die App sperrst, wird sie zuerst entsperrt."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Remplissez les codes de vos comptes Ente Auth basés sur le temps dans Safari et d’autres apps. Chaque compte est proposé sur les sites web indiqués dans ses détails. Les codes des comptes de votre YubiKey ne peuvent pas être remplis. Si vous verrouillez l’app, elle est d’abord déverrouillée."
+            "value" : "Remplissez les codes de vos comptes basés sur le temps, dans Ente Auth et sur cet appareil, dans Safari et d’autres apps. Chaque compte est proposé sur les sites web indiqués dans ses détails. Les codes des comptes de votre YubiKey ne peuvent pas être remplis. Si vous verrouillez l’app, elle est d’abord déverrouillée."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Safariやほかのアプリで、時間ベースのEnte Authアカウントのコードを入力できます。各アカウントは、詳細にあるWebサイトで提案されます。YubiKeyのアカウントのコードは入力できません。アプリをロックしている場合は、先にロックを解除します。"
+            "value" : "Safariやほかのアプリで、Ente Authとこのデバイスにある時間ベースのアカウントのコードを入力できます。各アカウントは、詳細にあるWebサイトで提案されます。YubiKeyのアカウントのコードは入力できません。アプリをロックしている場合は、先にロックを解除します。"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vypĺňajte kódy časových účtov Ente Auth v Safari a iných aplikáciách. Každý účet sa navrhne na webových stránkach uvedených v jeho podrobnostiach. Kódy účtov na kľúči YubiKey nemožno vyplniť. Ak aplikáciu uzamknete, najprv sa odomkne."
+            "value" : "Vypĺňajte kódy časových účtov v Ente Auth a v tomto zariadení v Safari a iných aplikáciách. Každý účet sa navrhne na webových stránkach uvedených v jeho podrobnostiach. Kódy účtov na kľúči YubiKey nemožno vyplniť. Ak aplikáciu uzamknete, najprv sa odomkne."
           }
         }
       }
     },
-    "Fill in the codes of your time-based Ente Auth accounts in Safari and other apps. Each account is suggested on the websites in its details. Codes of accounts on your YubiKey can't be filled in. If you lock the app, it is unlocked first. In Settings, choose Oriel OTP for Set Up Codes In to add accounts from setup links and QR codes." : {
+    "Fill in the codes of your time-based accounts in Ente Auth and on this device in Safari and other apps. Each account is suggested on the websites in its details. Codes of accounts on your YubiKey can't be filled in. If you lock the app, it is unlocked first. In Settings, choose Oriel OTP for Set Up Codes In to add accounts from setup links and QR codes." : {
       "comment" : "AutoFill settings footer",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Setze die Codes Deiner zeitbasierten Ente-Auth-Konten in Safari und anderen Apps ein. Jedes Konto wird auf den Websites in seinen Details vorgeschlagen. Codes von Konten auf Deinem YubiKey können nicht eingesetzt werden. Wenn Du die App sperrst, wird sie zuerst entsperrt. Wähle in den Einstellungen Oriel OTP für „Codes einrichten in“, um Konten über Einrichtungslinks und QR-Codes hinzuzufügen."
+            "value" : "Setze die Codes deiner zeitbasierten Konten in Ente Auth und auf diesem Gerät in Safari und anderen Apps ein. Jedes Konto wird auf den Websites in seinen Details vorgeschlagen. Codes von Konten auf deinem YubiKey können nicht eingesetzt werden. Wenn du die App sperrst, wird sie zuerst entsperrt. Wähle in den Einstellungen Oriel OTP für „Codes einrichten in“, um Konten über Einrichtungslinks und QR-Codes hinzuzufügen."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Remplissez les codes de vos comptes Ente Auth basés sur le temps dans Safari et d’autres apps. Chaque compte est proposé sur les sites web indiqués dans ses détails. Les codes des comptes de votre YubiKey ne peuvent pas être remplis. Si vous verrouillez l’app, elle est d’abord déverrouillée. Dans Réglages, choisissez Oriel OTP pour « Configurer les codes dans » afin d’ajouter des comptes depuis les liens et codes QR de configuration."
+            "value" : "Remplissez les codes de vos comptes basés sur le temps, dans Ente Auth et sur cet appareil, dans Safari et d’autres apps. Chaque compte est proposé sur les sites web indiqués dans ses détails. Les codes des comptes de votre YubiKey ne peuvent pas être remplis. Si vous verrouillez l’app, elle est d’abord déverrouillée. Dans Réglages, choisissez Oriel OTP pour « Configurer les codes dans » afin d’ajouter des comptes depuis les liens et codes QR de configuration."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Safariやほかのアプリで、時間ベースのEnte Authアカウントのコードを入力できます。各アカウントは、詳細にあるWebサイトで提案されます。YubiKeyのアカウントのコードは入力できません。アプリをロックしている場合は、先にロックを解除します。設定の「コードの設定に使用」でOriel OTPを選ぶと、設定用のリンクやQRコードからアカウントを追加できます。"
+            "value" : "Safariやほかのアプリで、Ente Authとこのデバイスにある時間ベースのアカウントのコードを入力できます。各アカウントは、詳細にあるWebサイトで提案されます。YubiKeyのアカウントのコードは入力できません。アプリをロックしている場合は、先にロックを解除します。設定の「コードの設定に使用」でOriel OTPを選ぶと、設定用のリンクやQRコードからアカウントを追加できます。"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vypĺňajte kódy časových účtov Ente Auth v Safari a iných aplikáciách. Každý účet sa navrhne na webových stránkach uvedených v jeho podrobnostiach. Kódy účtov na kľúči YubiKey nemožno vyplniť. Ak aplikáciu uzamknete, najprv sa odomkne. Ak chcete pridávať účty z odkazov a QR kódov na nastavenie, v Nastaveniach vyberte Oriel OTP pre „Nastaviť kódy v“."
+            "value" : "Vypĺňajte kódy časových účtov v Ente Auth a v tomto zariadení v Safari a iných aplikáciách. Každý účet sa navrhne na webových stránkach uvedených v jeho podrobnostiach. Kódy účtov na kľúči YubiKey nemožno vyplniť. Ak aplikáciu uzamknete, najprv sa odomkne. Ak chcete pridávať účty z odkazov a QR kódov na nastavenie, v Nastaveniach vyberte Oriel OTP pre „Nastaviť kódy v“."
           }
         }
       }
@@ -7313,7 +7762,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ausgeblendete Codes werden als Punkte angezeigt, bis Sie auf einen tippen, wodurch er auch kopiert wird. In Spotlight können die Namen Ihrer Ente Auth-Konten und der Konten auf diesem Gerät gesucht werden; ihre Codes und Geheimnisse werden nie hinzugefügt."
+            "value" : "Ausgeblendete Codes werden als Punkte angezeigt, bis du auf einen tippst, wodurch er auch kopiert wird. In Spotlight können die Namen deiner Ente-Auth-Konten und der Konten auf diesem Gerät gesucht werden; ihre Codes und Geheimnisse werden nie hinzugefügt."
           }
         },
         "fr" : {
@@ -7513,7 +7962,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wenn aktiviert, wird beim Scannen des YubiKey eine Benachrichtigung angezeigt. Wenn Du auf die Benachrichtigung tippst, wird der Yubico OTP Code angezeigt."
+            "value" : "Wenn aktiviert, wird beim Scannen des YubiKey eine Benachrichtigung angezeigt. Wenn du auf die Benachrichtigung tippst, wird der Yubico OTP Code angezeigt."
           }
         },
         "fr" : {
@@ -7570,7 +8019,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Wenn Sie Ihr Passwort vergessen, können Sie Ihre Konten nur mit diesem Schlüssel wiederherstellen. Ihr Server kann das Passwort nicht zurücksetzen, und dieser Schlüssel wird nur jetzt angezeigt. Bewahren Sie ihn an einem sicheren Ort auf, nicht auf diesem Gerät."
+            "value" : "Wenn du dein Passwort vergisst, kannst du deine Konten nur mit diesem Schlüssel wiederherstellen. Dein Server kann das Passwort nicht zurücksetzen, und dieser Schlüssel wird nur jetzt angezeigt. Bewahre ihn an einem sicheren Ort auf, nicht auf diesem Gerät."
           }
         },
         "fr" : {
@@ -7598,7 +8047,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Falls Du einen YubiKey mit NFC Funktionalität besitzt, ziehe bitte in der Hauptansicht der App nach unten um das NFC Scanning zu aktivieren.\n\nHalte den YubiKey waagerecht und neige das iPhone zum YubiKey.\n\nBerühre mit der Mitte des YubiKeys den Rand Deines iPhones."
+            "value" : "Falls du einen YubiKey mit NFC Funktionalität besitzt, ziehe bitte in der Hauptansicht der App nach unten um das NFC Scanning zu aktivieren.\n\nHalte den YubiKey waagerecht und neige das iPhone zum YubiKey.\n\nBerühre mit der Mitte des YubiKeys den Rand deines iPhones."
           }
         },
         "fr" : {
@@ -7626,7 +8075,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Falls Dein YubiKey einen USB-C-Anschluss hat, schließe ihn an.\n\nBerühre den YubiKey, sobald Du dazu aufgefordert wirst."
+            "value" : "Falls dein YubiKey einen USB-C-Anschluss hat, schließe ihn an.\n\nBerühre den YubiKey, sobald du dazu aufgefordert wirst."
           }
         },
         "fr" : {
@@ -7938,36 +8387,6 @@
         }
       }
     },
-    "Invalid URI format" : {
-      "comment" : "Invalid Uri, wrong parameters",
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ungültiges URI-Format"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Format URI non valide"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "無効なURIフォーマット"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Neplatný formát URI"
-          }
-        }
-      }
-    },
     "Invalid decryption" : {
       "comment" : "PIV extension NFC invalid decryption",
       "localizations" : {
@@ -8085,7 +8504,6 @@
       }
     },
     "Item not found in secure storage" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -8109,6 +8527,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Položka sa nenašla v zabezpečenom úložisku"
+          }
+        }
+      },
+      "comment" : "Keychain error"
+    },
+    "Kept More Than Once" : {
+      "comment" : "Account check-up section",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mehrfach gespeichert"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enregistrés plusieurs fois"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "重複して保存"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uložené viackrát"
           }
         }
       }
@@ -8430,34 +8878,6 @@
         }
       }
     },
-    "More than one YubiKey is connected. Unplug the others to manage FIDO." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Es ist mehr als ein YubiKey verbunden. Trenne die anderen, um FIDO zu verwalten."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plusieurs YubiKey sont connectées. Débranchez les autres pour gérer FIDO."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "複数のYubiKeyが接続されています。FIDOを管理するには、他のYubiKeyを取り外してください。"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Je pripojených viac kľúčov YubiKey. Ak chcete spravovať FIDO, odpojte ostatné."
-          }
-        }
-      }
-    },
     "Migrate from" : {
       "comment" : "Ente migration old server field",
       "localizations" : {
@@ -8516,6 +8936,35 @@
         }
       }
     },
+    "Most used first" : {
+      "comment" : "Account list setting",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Meistgenutzte zuerst"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les plus utilisés en premier"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "よく使う順"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Najpoužívanejšie navrchu"
+          }
+        }
+      }
+    },
     "Move accounts" : {
       "comment" : "Ente migration button",
       "localizations" : {
@@ -8541,6 +8990,34 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Presunúť účty"
+          }
+        }
+      }
+    },
+    "More than one YubiKey is connected. Unplug the others to manage FIDO." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es ist mehr als ein YubiKey verbunden. Trenne die anderen, um FIDO zu verwalten."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plusieurs YubiKey sont connectées. Débranchez les autres pour gérer FIDO."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "複数のYubiKeyが接続されています。FIDOを管理するには、他のYubiKeyを取り外してください。"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je pripojených viac kľúčov YubiKey. Ak chcete spravovať FIDO, odpojte ostatné."
           }
         }
       }
@@ -8696,7 +9173,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ihre Konten nach %@ umziehen?"
+            "value" : "Deine Konten nach %@ umziehen?"
           }
         },
         "fr" : {
@@ -8918,6 +9395,35 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Nový štítok"
+          }
+        }
+      }
+    },
+    "Next code: %@" : {
+      "comment" : "Account details, in the last seconds of a code. The placeholder is the next code, e.g. 123 456.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nächster Code: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code suivant : %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "次のコード: %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ďalší kód: %@"
           }
         }
       }
@@ -9274,7 +9780,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Es wurde kein QR-Code für ein Konto gefunden. Achten Sie darauf, dass der ganze QR-Code sichtbar ist."
+            "value" : "Es wurde kein QR-Code für ein Konto gefunden. Achte darauf, dass der ganze QR-Code sichtbar ist."
           }
         },
         "fr" : {
@@ -9730,6 +10236,35 @@
         }
       }
     },
+    "Nothing to fix. Each account is kept once, and the ones that fit on a YubiKey are on it." : {
+      "comment" : "Account check-up without findings",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nichts zu tun. Jedes Konto ist nur einmal gespeichert, und die, die auf einen YubiKey passen, sind darauf."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rien à corriger. Chaque compte n’est enregistré qu’une fois, et ceux qui tiennent sur une YubiKey y sont."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "修正する項目はありません。各アカウントは1か所にだけ保存され、YubiKeyに入るものはYubiKeyにあります。"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nie je čo opraviť. Každý účet je uložený raz a tie, ktoré sa zmestia na YubiKey, sú na ňom."
+          }
+        }
+      }
+    },
     "Notifications disabled" : {
       "comment" : "PIV extension notifications alert title",
       "localizations" : {
@@ -10081,7 +10616,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Öffnen Sie Oriel OTP, um die Codes von Konten auf einem YubiKey abzurufen."
+            "value" : "Öffne Oriel OTP, um die Codes von Konten auf einem YubiKey abzurufen."
           }
         },
         "fr" : {
@@ -10219,31 +10754,31 @@
         }
       }
     },
-    "Opens Oriel OTP to add an account to your YubiKey." : {
+    "Opens Oriel OTP to add an account." : {
       "comment" : "Shortcuts action description",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Öffnet Oriel OTP, um ein Konto zu Ihrem YubiKey hinzuzufügen."
+            "value" : "Öffnet Oriel OTP, um ein Konto hinzuzufügen."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ouvre Oriel OTP pour ajouter un compte à votre YubiKey."
+            "value" : "Ouvre Oriel OTP pour ajouter un compte."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Oriel OTPを開いてYubiKeyにアカウントを追加します。"
+            "value" : "Oriel OTPを開いてアカウントを追加します。"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otvorí Oriel OTP na pridanie účtu do vášho YubiKey."
+            "value" : "Otvorí Oriel OTP na pridanie účtu."
           }
         }
       }
@@ -10369,7 +10904,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andere Anwendungen können Client-Zertifikate auf Deinem YubiKey zur Authentifizierung und Signatur verwenden."
+            "value" : "Andere Anwendungen können Client-Zertifikate auf deinem YubiKey zur Authentifizierung und Signatur verwenden."
           }
         },
         "fr" : {
@@ -11082,7 +11617,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Schließe Deinen YubiKey an"
+            "value" : "Schließe deinen YubiKey an"
           }
         },
         "fr" : {
@@ -11111,7 +11646,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Schließen Sie Ihren YubiKey an und versuchen Sie es erneut."
+            "value" : "Schließe deinen YubiKey an und versuche es erneut."
           }
         },
         "fr" : {
@@ -11169,7 +11704,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Schließen Sie Ihren YubiKey direkt oder über einen USB-Hub oder Adapter an Ihren Mac an.\n\nBerühren Sie den YubiKey, wenn Sie dazu aufgefordert werden."
+            "value" : "Schließe deinen YubiKey direkt oder über einen USB-Hub oder Adapter an deinen Mac an.\n\nBerühre den YubiKey, wenn du dazu aufgefordert wirst."
           }
         },
         "fr" : {
@@ -11188,36 +11723,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pripojte YubiKey k Macu priamo alebo cez USB rozbočovač či adaptér.\n\nKeď sa zobrazí výzva, dotknite sa YubiKey."
-          }
-        }
-      }
-    },
-    "Plug-in your YubiKey for that operation" : {
-      "comment" : "No service found",
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Schließe Deinen YubiKey für diesen Vorgang an"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Branchez votre YubiKey pour cette opération"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "操作を実行するには YubiKey を接続してください"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zapojte svoj YubiKey pre túto operáciu"
           }
         }
       }
@@ -11257,7 +11762,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Richte Deine Kamera auf einen QR-Code, um ihn zu scannen"
+            "value" : "Richte deine Kamera auf einen QR-Code, um ihn zu scannen"
           }
         },
         "fr" : {
@@ -11276,6 +11781,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nasmerujte kameru na QR kód a naskenujte ho"
+          }
+        }
+      }
+    },
+    "Press the shortcut in any app, type an account's name and press Return to copy its code." : {
+      "comment" : "Mac setting footer",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Drücke das Tastenkürzel in einer beliebigen App, gib den Namen eines Kontos ein und drücke Return, um seinen Code zu kopieren."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Appuyez sur le raccourci dans n’importe quelle app, tapez le nom d’un compte et appuyez sur Retour pour copier son code."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "どのアプリでもショートカットを押し、アカウント名を入力してReturnを押すとコードがコピーされます。"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "V ľubovoľnej aplikácii stlačte skratku, napíšte názov účtu a stlačením Return skopírujte jeho kód."
           }
         }
       }
@@ -11391,6 +11925,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Certifikáty verejného kľúča na %@"
+          }
+        }
+      }
+    },
+    "Put on YubiKey" : {
+      "comment" : "Account check-up button",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Auf YubiKey speichern"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mettre sur la YubiKey"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "YubiKeyに保存"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uložiť na YubiKey"
           }
         }
       }
@@ -11511,6 +12074,35 @@
         }
       }
     },
+    "Puts the accounts whose codes you copy most at the top of each section. Only how often each code is copied is kept, on this device; turning this off deletes it." : {
+      "comment" : "Account list settings footer",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zeigt die Konten, deren Codes du am häufigsten kopierst, oben in jedem Abschnitt. Gespeichert wird nur, wie oft jeder Code kopiert wurde, und nur auf diesem Gerät; beim Ausschalten wird es gelöscht."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Place en haut de chaque section les comptes dont vous copiez le plus souvent les codes. Seul le nombre de copies de chaque code est conservé, sur cet appareil ; le désactiver l’efface."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "コードをよくコピーするアカウントを各セクションの上部に表示します。保存されるのは各コードをコピーした回数だけで、このデバイスにのみ保存されます。オフにすると削除されます。"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Účty, ktorých kódy kopírujete najčastejšie, sa zobrazia navrchu každej sekcie. Uchováva sa len to, koľkokrát bol každý kód skopírovaný, a len v tomto zariadení; vypnutím sa to vymaže."
+          }
+        }
+      }
+    },
     "QR code" : {
       "comment" : "Mac add account section header",
       "localizations" : {
@@ -11536,6 +12128,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "QR kód"
+          }
+        }
+      }
+    },
+    "QR code of the account" : {
+      "comment" : "VoiceOver label of an account's QR code",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR-Code des Kontos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code QR du compte"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アカウントのQRコード"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR kód účtu"
           }
         }
       }
@@ -11603,7 +12224,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "QR-Codes erhalten Sie von den Diensten, die Sie schützen möchten.\n\nBeim Hinzufügen eines Kontos findet Oriel OTP den QR-Code auf Ihrem Bildschirm, liest ein kopiertes oder abgelegtes Bild davon oder nimmt eines mit Ihrem iPhone auf."
+            "value" : "QR-Codes erhältst du von den Diensten, die du absichern möchtest.\n\nBeim Hinzufügen eines Kontos findet Oriel OTP den QR-Code auf deinem Bildschirm, liest ein kopiertes oder abgelegtes Bild davon oder nimmt eines mit deinem iPhone auf."
           }
         },
         "fr" : {
@@ -11622,6 +12243,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "QR kódy získate od služieb, ktoré chcete zabezpečiť.\n\nPri pridávaní účtu dokáže Oriel OTP nájsť QR kód na obrazovke, prečítať jeho skopírovaný alebo presunutý obrázok alebo ho odfotiť iPhonom."
+          }
+        }
+      }
+    },
+    "Quick Copy" : {
+      "comment" : "Mac Quick Copy panel title, read by VoiceOver",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Schnellkopie"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Copie rapide"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "クイックコピー"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rýchle kopírovanie"
+          }
+        }
+      }
+    },
+    "Quick Copy with %@" : {
+      "comment" : "Mac setting. The placeholder is a keyboard shortcut, e.g. ⌥⌘O.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Schnellkopie mit %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Copie rapide avec %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@でクイックコピー"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rýchle kopírovanie pomocou %@"
           }
         }
       }
@@ -11863,7 +12542,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Entferne Deinen YubiKey und stecke ihn erneut wieder ein."
+            "value" : "Entferne deinen YubiKey und stecke ihn erneut wieder ein."
           }
         },
         "fr" : {
@@ -11892,7 +12571,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Entferne Deinen YubiKey und stecke ihn erneut"
+            "value" : "Entferne deinen YubiKey und stecke ihn erneut"
           }
         },
         "fr" : {
@@ -12055,6 +12734,35 @@
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
+            "value" : "Vyžadovať dotyk"
+          }
+        }
+      }
+    },
+    "Require Touch" : {
+      "comment" : "Menu for a YubiKey account",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Berührung verlangen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Exiger le toucher"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "タッチを必須にする"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
             "value" : "Vyžadovať dotyk"
           }
         }
@@ -12265,7 +12973,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lösche alle auf Deinem YubiKey gespeicherten Konten. Stelle bitte unbedingt sicher, dass Du sie nirgendwo verwendest bevor Du fortfährst."
+            "value" : "Lösche alle auf deinem YubiKey gespeicherten Konten. Stelle bitte unbedingt sicher, dass du sie nirgendwo verwendest bevor du fortfährst."
           }
         },
         "fr" : {
@@ -12371,6 +13079,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Obnoviť zo zálohy…"
+          }
+        }
+      }
+    },
+    "Return copies the code. Esc closes." : {
+      "comment" : "Mac Quick Copy footer",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Return kopiert den Code. Esc schließt."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Retour copie le code. Échap ferme."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Returnでコードをコピー、Escで閉じます。"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Return skopíruje kód. Esc zavrie."
           }
         }
       }
@@ -12794,6 +13531,35 @@
         }
       }
     },
+    "Scan it with another device or authenticator app to add the account there. Anyone who sees this code can make the account's codes, so don't share it or take a screenshot of it." : {
+      "comment" : "Under an account's QR code",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scanne ihn mit einem anderen Gerät oder einer anderen Authenticator-App, um das Konto dort hinzuzufügen. Wer diesen Code sieht, kann die Codes des Kontos erzeugen. Teile ihn daher nicht und mache kein Bildschirmfoto davon."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scannez-le avec un autre appareil ou une autre app d'authentification pour y ajouter le compte. Toute personne qui voit ce code peut générer les codes du compte : ne le partagez pas et n'en faites pas de capture d'écran."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "別のデバイスや認証アプリでスキャンすると、そこにアカウントを追加できます。このコードを見た人は誰でもアカウントのコードを作れるため、共有したりスクリーンショットを撮ったりしないでください。"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naskenujte ho iným zariadením alebo overovacou aplikáciou a pridajte tam účet. Ktokoľvek, kto tento kód uvidí, môže vytvárať kódy účtu, preto ho nezdieľajte ani si z neho nerobte snímku obrazovky."
+          }
+        }
+      }
+    },
     "Scan NFC YubiKey" : {
       "localizations" : {
         "de" : {
@@ -12886,7 +13652,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scanne Deinen YubiKey"
+            "value" : "Scanne deinen YubiKey"
           }
         },
         "fr" : {
@@ -12989,6 +13755,35 @@
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
+            "value" : "Hľadať účty"
+          }
+        }
+      }
+    },
+    "Search accounts" : {
+      "comment" : "Mac Quick Copy search field",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Konten suchen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rechercher des comptes"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "アカウントを検索"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
             "value" : "Hľadať účty"
           }
         }
@@ -13399,31 +14194,89 @@
         }
       }
     },
-    "Show Ente Auth accounts on Apple Watch" : {
-      "comment" : "Ente sync Apple Watch toggle",
+    "Apple Watch" : {
+      "comment" : "Apple Watch settings section header",
       "localizations" : {
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ente-Auth-Konten auf der Apple Watch zeigen"
+            "state" : "needs_review",
+            "value" : "Apple Watch"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Afficher les comptes Ente Auth sur l’Apple Watch"
+            "state" : "needs_review",
+            "value" : "Apple Watch"
           }
         },
         "ja" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apple Watch に Ente Auth のアカウントを表示"
+            "state" : "needs_review",
+            "value" : "Apple Watch"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zobraziť účty Ente Auth na Apple Watch"
+            "state" : "needs_review",
+            "value" : "Apple Watch"
+          }
+        }
+      }
+    },
+    "Show accounts on Apple Watch" : {
+      "comment" : "Apple Watch setting toggle",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Konten auf der Apple Watch zeigen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Afficher les comptes sur l’Apple Watch"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple Watch にアカウントを表示"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zobraziť účty na Apple Watch"
+          }
+        }
+      }
+    },
+    "Show and copy the code for %@." : {
+      "comment" : "Face ID or Touch ID prompt before copying a protected account's code. The placeholder is the account's name.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Code für %@ anzeigen und kopieren."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Afficher et copier le code de %@."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@のコードを表示してコピーします。"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zobraziť a skopírovať kód pre %@."
           }
         }
       }
@@ -13486,13 +14339,100 @@
         }
       }
     },
+    "Show QR Code" : {
+      "comment" : "Menu item that shows an account's QR code, to add it to another device",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR-Code anzeigen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher le code QR"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QRコードを表示"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zobraziť QR kód"
+          }
+        }
+      }
+    },
+    "Show the account's QR code" : {
+      "comment" : "Face ID reason when showing an account's QR code",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR-Code des Kontos anzeigen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher le code QR du compte"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アカウントのQRコードを表示"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zobraziť QR kód účtu"
+          }
+        }
+      }
+    },
+    "Show the account's QR code, to add it to another device or app" : {
+      "comment" : "Toolbar help",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Den QR-Code des Kontos anzeigen, um es auf einem anderen Gerät oder in einer anderen App hinzuzufügen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher le code QR du compte, pour l'ajouter sur un autre appareil ou dans une autre app"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アカウントのQRコードを表示して、別のデバイスやアプリに追加します"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zobraziť QR kód účtu na pridanie do iného zariadenia alebo aplikácie"
+          }
+        }
+      }
+    },
     "Show the QR code on screen, copy it, or drop a picture of it here. To take a picture with your iPhone or iPad, use the File menu. Or enter the details below." : {
       "comment" : "Mac add account QR code footer",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zeigen Sie den QR-Code auf dem Bildschirm an, kopieren Sie ihn oder legen Sie ein Bild davon hier ab. Um ihn mit Ihrem iPhone oder iPad zu fotografieren, verwenden Sie das Menü „Ablage“. Oder geben Sie die Daten unten ein."
+            "value" : "Zeige den QR-Code auf dem Bildschirm an, kopiere ihn oder lege ein Bild davon hier ab. Um ihn mit deinem iPhone oder iPad zu fotografieren, verwende das Menü „Ablage“. Oder gib die Daten unten ein."
           }
         },
         "fr" : {
@@ -13550,7 +14490,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Melden Sie sich über „Mit Ente Auth synchronisieren“ an, um auf diesem Gerät angemeldet zu bleiben."
+            "value" : "Melde dich über „Mit Ente Auth synchronisieren“ an, um auf diesem Gerät angemeldet zu bleiben."
           }
         },
         "fr" : {
@@ -13637,7 +14577,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bei Ihrem Server anmelden"
+            "value" : "Bei deinem Server anmelden"
           }
         },
         "fr" : {
@@ -13666,7 +14606,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Melden Sie sich mit Ihrem neuen Passwort an, um es zu verwenden."
+            "value" : "Melde dich mit deinem neuen Passwort an, um es zu verwenden."
           }
         },
         "fr" : {
@@ -13869,7 +14809,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Einige Konten sind nicht auf dem neuen Server angekommen. Es wurde nichts umgestellt, und Ihre Konten sind weiterhin auf dem alten Server. Versuchen Sie es erneut."
+            "value" : "Einige Konten sind nicht auf dem neuen Server angekommen. Es wurde nichts umgestellt, und deine Konten sind weiterhin auf dem alten Server. Versuche es erneut."
           }
         },
         "fr" : {
@@ -13951,12 +14891,11 @@
     },
     "Something went wrong and key doesn't respond" : {
       "comment" : "No response",
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Etwas ist schief gelaufen und Dein Key reagiert nicht"
+            "value" : "Etwas ist schief gelaufen und dein Key reagiert nicht"
           }
         },
         "fr" : {
@@ -14101,7 +15040,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "„Angemeldet bleiben“ speichert Ihre Sitzung und den Schlüssel, der Ihre Konten entschlüsselt, im Schlüsselbund, geschützt durch Face ID oder Touch ID, damit Sie ohne Ihr Passwort erneut synchronisieren können. Das Passwort selbst wird nie gespeichert."
+            "value" : "„Angemeldet bleiben“ speichert deine Sitzung und den Schlüssel, der deine Konten entschlüsselt, im Schlüsselbund, geschützt durch Face ID oder Touch ID, damit du ohne dein Passwort erneut synchronisieren kannst. Das Passwort selbst wird nie gespeichert."
           }
         },
         "fr" : {
@@ -14130,7 +15069,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "„Angemeldet bleiben“ speichert Ihre Sitzung und den Schlüssel, der Ihre Konten entschlüsselt, im Schlüsselbund, geschützt durch Touch ID oder das Passwort Ihres Mac, damit Sie ohne Ihr Passwort erneut synchronisieren können. Das Passwort selbst wird nie gespeichert."
+            "value" : "„Angemeldet bleiben“ speichert deine Sitzung und den Schlüssel, der deine Konten entschlüsselt, im Schlüsselbund, geschützt durch Touch ID oder das Passwort deines Mac, damit du ohne dein Passwort erneut synchronisieren kannst. Das Passwort selbst wird nie gespeichert."
           }
         },
         "fr" : {
@@ -14149,6 +15088,64 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Pri zostaní prihlásený sa vaša relácia a kľúč, ktorý dešifruje vaše účty, uložia do kľúčenky, chránené Touch ID alebo heslom vášho Macu, takže môžete znova synchronizovať bez hesla. Samotné heslo sa nikdy neukladá."
+          }
+        }
+      }
+    },
+    "Stop Asking for %@" : {
+      "comment" : "Menu. The placeholder is Face ID, Touch ID, Optic ID, Device passcode or Mac password.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nicht mehr nach %@ fragen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ne plus demander %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@を求めない"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nepýtať sa na %@"
+          }
+        }
+      }
+    },
+    "Stop asking for this before showing or copying the code for %@." : {
+      "comment" : "Face ID or Touch ID prompt when no longer protecting an account. The placeholder is the account's name.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vor dem Anzeigen oder Kopieren des Codes für %@ nicht mehr danach fragen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ne plus demander ceci avant d’afficher ou de copier le code de %@."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@のコードを表示またはコピーする前の確認をやめます。"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prestať sa na toto pýtať pred zobrazením alebo skopírovaním kódu pre %@."
           }
         }
       }
@@ -14270,7 +15267,6 @@
       }
     },
     "String to Data conversion error" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -14296,7 +15292,8 @@
             "value" : "Chyba prevodu reťazca na údaje"
           }
         }
-      }
+      },
+      "comment" : "Keychain error"
     },
     "Success" : {
       "comment" : "iOS NFC alert default success message",
@@ -14789,41 +15786,13 @@
         }
       }
     },
-    "The account's time period isn't supported by the YubiKey." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Der Zeitraum dieses Kontos wird vom YubiKey nicht unterstützt."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La période de ce compte n'est pas prise en charge par la YubiKey."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "このアカウントの時間間隔はYubiKeyでサポートされていません。"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Časový interval tohto účtu YubiKey nepodporuje."
-          }
-        }
-      }
-    },
     "That window couldn't be read. Copy the QR code or drop a picture of it here instead." : {
       "comment" : "Mac QR scan error",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dieses Fenster konnte nicht gelesen werden. Kopieren Sie stattdessen den QR-Code oder ziehen Sie ein Bild davon hierher."
+            "value" : "Dieses Fenster konnte nicht gelesen werden. Kopiere stattdessen den QR-Code oder ziehe ein Bild davon hierher."
           }
         },
         "fr" : {
@@ -14881,7 +15850,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Das Konto und seine Daten wurden von Ihrem Server gelöscht. Codes auf Ihrem YubiKey sind davon nicht betroffen."
+            "value" : "Das Konto und seine Daten wurden von deinem Server gelöscht. Codes auf deinem YubiKey sind davon nicht betroffen."
           }
         },
         "fr" : {
@@ -14968,7 +15937,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Das Konto auf dem neuen Server, das eine andere E-Mail-Adresse und ein anderes Passwort haben kann. Ihr Passwort verlässt dieses Gerät nie."
+            "value" : "Das Konto auf dem neuen Server, das eine andere E-Mail-Adresse und ein anderes Passwort haben kann. Dein Passwort verlässt dieses Gerät nie."
           }
         },
         "fr" : {
@@ -15026,7 +15995,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Die Adresse des Ente-Servers, den Sie betreiben, dieselbe, die seine Apps verwenden, z. B. https://auth.example.com. Ihre E-Mail-Adresse und Anmeldeanfragen gehen nur an diesen Server."
+            "value" : "Die Adresse des Ente-Servers, den du betreibst, dieselbe, die seine Apps verwenden, z. B. https://auth.example.com. Deine E-Mail-Adresse und Anmeldeanfragen gehen nur an diesen Server."
           }
         },
         "fr" : {
@@ -15045,6 +16014,34 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Adresa servera Ente, ktorý prevádzkujete, tá istá, ktorú používajú jeho aplikácie, napríklad https://auth.example.com. Váš e-mail a žiadosti o prihlásenie idú len na tento server."
+          }
+        }
+      }
+    },
+    "The account's time period isn't supported by the YubiKey." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Zeitraum dieses Kontos wird vom YubiKey nicht unterstützt."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La période de ce compte n'est pas prise en charge par la YubiKey."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このアカウントの時間間隔はYubiKeyでサポートされていません。"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Časový interval tohto účtu YubiKey nepodporuje."
           }
         }
       }
@@ -15084,7 +16081,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Das Ente-Konto, in dem sich Ihre Codes jetzt befinden. Ihr Passwort verlässt dieses Gerät nie."
+            "value" : "Das Ente-Konto, in dem sich deine Codes jetzt befinden. Dein Passwort verlässt dieses Gerät nie."
           }
         },
         "fr" : {
@@ -15113,7 +16110,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die FIDO-Anwendung Deines YubiKey wurde auf die Werkseinstellungen zurückgesetzt."
+            "value" : "Die FIDO-Anwendung deines YubiKey wurde auf die Werkseinstellungen zurückgesetzt."
           }
         },
         "fr" : {
@@ -15229,7 +16226,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Der alte Server hat diese Sitzung beendet. Öffnen Sie „Aus Ente Auth synchronisieren“, geben Sie Ihr Passwort ein und versuchen Sie es erneut."
+            "value" : "Der alte Server hat diese Sitzung beendet. Öffne „Aus Ente Auth synchronisieren“, gib dein Passwort ein und versuche es erneut."
           }
         },
         "fr" : {
@@ -15367,31 +16364,31 @@
         }
       }
     },
-    "The PIN is blocked. Unblock it with the PUK before using the certificates." : {
-      "comment" : "PIV extension PIN blocked message",
+    "The same name or secret in more than one place. If they're the same account, keep the one you use and delete the others." : {
+      "comment" : "Account check-up section footer",
       "localizations" : {
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die PIN ist gesperrt. Entsperre sie mit der PUK, bevor du die Zertifikate verwendest."
+            "state" : "needs_review",
+            "value" : "Derselbe Name oder dasselbe Geheimnis an mehreren Orten. Wenn es dasselbe Konto ist, behalte das, das du verwendest, und lösche die anderen."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le code PIN est bloqué. Débloquez-le avec le code PUK avant d'utiliser les certificats."
+            "state" : "needs_review",
+            "value" : "Le même nom ou secret à plusieurs endroits. S’il s’agit du même compte, gardez celui que vous utilisez et supprimez les autres."
           }
         },
         "ja" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "PINがブロックされています。証明書を使用する前に、PUKでブロックを解除してください。"
+            "state" : "needs_review",
+            "value" : "同じ名前またはシークレットが複数の場所にあります。同じアカウントなら、使っているものを残して他を削除してください。"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "PIN kód je zablokovaný. Pred použitím certifikátov ho odblokujte kódom PUK."
+            "state" : "needs_review",
+            "value" : "Rovnaký názov alebo tajný kľúč na viacerých miestach. Ak ide o ten istý účet, ponechajte ten, ktorý používate, a ostatné vymažte."
           }
         }
       }
@@ -15402,7 +16399,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Der Server hat das Löschen dieses Kontos nicht erlaubt. Bitten Sie die Person, die ihn betreibt, es zu löschen."
+            "value" : "Der Server hat das Löschen dieses Kontos nicht erlaubt. Bitte die Person, die ihn betreibt, es zu löschen."
           }
         },
         "fr" : {
@@ -15431,7 +16428,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Der Server hat das Konto nicht wie erwartet gespeichert. Versuchen Sie, sich anzumelden, oder erstellen Sie es mit einer anderen E-Mail-Adresse neu."
+            "value" : "Der Server hat das Konto nicht wie erwartet gespeichert. Versuche, dich anzumelden, oder erstelle es mit einer anderen E-Mail-Adresse neu."
           }
         },
         "fr" : {
@@ -15450,6 +16447,35 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Server neuložil účet podľa očakávania. Skúste sa prihlásiť alebo ho vytvorte znova s iným e-mailom."
+          }
+        }
+      }
+    },
+    "The PIN is blocked. Unblock it with the PUK before using the certificates." : {
+      "comment" : "PIV extension PIN blocked message",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die PIN ist gesperrt. Entsperre sie mit der PUK, bevor du die Zertifikate verwendest."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le code PIN est bloqué. Débloquez-le avec le code PUK avant d'utiliser les certificats."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PINがブロックされています。証明書を使用する前に、PUKでブロックを解除してください。"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PIN kód je zablokovaný. Pred použitím certifikátov ho odblokujte kódom PUK."
           }
         }
       }
@@ -15546,7 +16572,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Der YubiKey ist voll. Löschen Sie ein Konto, um ein weiteres hinzuzufügen."
+            "value" : "Der YubiKey ist voll. Lösche ein Konto, um ein weiteres hinzuzufügen."
           }
         },
         "fr" : {
@@ -15690,7 +16716,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Das Konto wird in Ente Auth für %@ gespeichert und erscheint auf Ihren anderen Geräten."
+            "value" : "Das Konto wird in Ente Auth für %@ gespeichert und erscheint auf deinen anderen Geräten."
           }
         },
         "fr" : {
@@ -15771,36 +16797,6 @@
         }
       }
     },
-    "The key doesn't respond" : {
-      "comment" : "Timeout issue",
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Der Key antwortet nicht"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La clé ne répond pas"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "キーが応答しません"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kľúč nereaguje"
-          }
-        }
-      }
-    },
     "The key is busy performing another operation." : {
       "localizations" : {
         "de" : {
@@ -15835,7 +16831,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Menüleiste zeigt Ihre angehefteten Konten oder alle Konten, wenn keines angeheftet ist. Klicken Sie auf ein Konto, um seinen Code zu kopieren. Ist die App nur in der Menüleiste, erscheint sie nicht im Dock."
+            "value" : "Die Menüleiste zeigt deine angehefteten Konten oder alle Konten, wenn keines angeheftet ist. Klicke auf ein Konto, um seinen Code zu kopieren. Ist die App nur in der Menüleiste, erscheint sie nicht im Dock."
           }
         },
         "fr" : {
@@ -16037,7 +17033,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Sitzung, der Schlüssel und die Kopie Ihrer Konten werden von diesem Gerät gelöscht. Einige hier vorgenommene Änderungen wurden noch nicht mit Ente Auth synchronisiert und gehen verloren."
+            "value" : "Die Sitzung, der Schlüssel und die Kopie deiner Konten werden von diesem Gerät gelöscht. Einige hier vorgenommene Änderungen wurden noch nicht mit Ente Auth synchronisiert und gehen verloren."
           }
         },
         "fr" : {
@@ -16066,7 +17062,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Sitzung, der Schlüssel und die Kopie Ihrer Konten werden von diesem Gerät gelöscht. Ihre Konten bleiben in Ente Auth."
+            "value" : "Die Sitzung, der Schlüssel und die Kopie deiner Konten werden von diesem Gerät gelöscht. Deine Konten bleiben in Ente Auth."
           }
         },
         "fr" : {
@@ -16143,6 +17139,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rozšírenie čipovej karty vyžaduje, aby boli pre Oriel OTP povolené oznámenia. Povoľte ich v nastaveniach iOS."
+          }
+        }
+      }
+    },
+    "The YubiKey's code for this account isn't the same as the code of its copy in Ente Auth or on this device, so nothing was changed." : {
+      "comment" : "Error when changing a YubiKey account's touch setting",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Der Code des YubiKey für dieses Konto stimmt nicht mit dem Code seiner Kopie in Ente Auth oder auf diesem Gerät überein, daher wurde nichts geändert."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le code de la YubiKey pour ce compte n’est pas le même que celui de sa copie dans Ente Auth ou sur cet appareil, donc rien n’a été modifié."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "このアカウントのYubiKeyのコードが、Ente Authまたはこのデバイス上のコピーのコードと一致しないため、何も変更されませんでした。"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kód YubiKey pre tento účet sa nezhoduje s kódom jeho kópie v Ente Auth alebo v tomto zariadení, preto sa nič nezmenilo."
           }
         }
       }
@@ -16269,7 +17294,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Diese Zertifikate wurden zu Deinem %@ hinzugefügt und können von anderen Applikationen verwendet werden."
+            "value" : "Diese Zertifikate wurden zu deinem %@ hinzugefügt und können von anderen Applikationen verwendet werden."
           }
         },
         "fr" : {
@@ -16288,6 +17313,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tieto certifikáty boli pridané na tento %@ a môžu ich používať iné aplikácie."
+          }
+        }
+      }
+    },
+    "This account asks for Face ID, Touch ID or the passcode. Copy its code in Oriel OTP." : {
+      "comment" : "Shortcuts error when checking the device owner for a protected account failed",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dieses Konto fragt nach Face ID, Touch ID oder dem Code. Kopiere seinen Code in Oriel OTP."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ce compte demande Face ID, Touch ID ou le code. Copiez son code dans Oriel OTP."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "このアカウントにはFace ID、Touch ID、またはパスコードが必要です。Oriel OTPでコードをコピーしてください。"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tento účet vyžaduje Face ID, Touch ID alebo kód. Skopírujte jeho kód v Oriel OTP."
           }
         }
       }
@@ -16437,6 +17491,64 @@
         }
       }
     },
+    "This device's clock is %@ ahead, so codes may not work." : {
+      "comment" : "Warning above the accounts when the device's clock is wrong. The placeholder is how far, e.g. 2 minutes, 5 seconds.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Uhr dieses Geräts geht %@ vor, daher funktionieren Codes eventuell nicht."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'horloge de cet appareil avance de %@, les codes risquent de ne pas fonctionner."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このデバイスの時計が %@ 進んでいるため、コードが使えない可能性があります。"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hodiny tohto zariadenia idú o %@ dopredu, takže kódy nemusia fungovať."
+          }
+        }
+      }
+    },
+    "This device's clock is %@ behind, so codes may not work." : {
+      "comment" : "Warning above the accounts when the device's clock is wrong. The placeholder is how far, e.g. 2 minutes, 5 seconds.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Uhr dieses Geräts geht %@ nach, daher funktionieren Codes eventuell nicht."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'horloge de cet appareil retarde de %@, les codes risquent de ne pas fonctionner."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このデバイスの時計が %@ 遅れているため、コードが使えない可能性があります。"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hodiny tohto zariadenia meškajú o %@, takže kódy nemusia fungovať."
+          }
+        }
+      }
+    },
     "This file isn't a backup made by Oriel OTP or an encrypted export from Ente Auth." : {
       "comment" : "Backup restore error",
       "localizations" : {
@@ -16466,43 +17578,13 @@
         }
       }
     },
-    "This QR code is not supported" : {
-      "comment" : "Invalid Uri format, not OATH URL",
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dieser QR-Code wird nicht unterstützt"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Code QR non pris en charge"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "このQRコードはサポートされていません"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tento QR kód nie je podporovaný"
-          }
-        }
-      }
-    },
     "This server already has an account with this email. Sign in instead." : {
       "comment" : "Ente account creation error",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Auf diesem Server gibt es bereits ein Konto mit dieser E-Mail-Adresse. Melden Sie sich stattdessen an."
+            "value" : "Auf diesem Server gibt es bereits ein Konto mit dieser E-Mail-Adresse. Melde dich stattdessen an."
           }
         },
         "fr" : {
@@ -16531,7 +17613,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dieser Server lässt keine neuen Konten zu. Aktivieren Sie die Registrierung in seinen Einstellungen und versuchen Sie es erneut."
+            "value" : "Dieser Server lässt keine neuen Konten zu. Aktiviere die Registrierung in seinen Einstellungen und versuche es erneut."
           }
         },
         "fr" : {
@@ -16646,7 +17728,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dadurch wird das Konto auf allen Ihren Geräten in den Papierkorb von Ente Auth verschoben. Sie können es in der Ente-Auth-App wiederherstellen."
+            "value" : "Dadurch wird das Konto auf allen deinen Geräten in den Papierkorb von Ente Auth verschoben. Du kannst es in der Ente-Auth-App wiederherstellen."
           }
         },
         "fr" : {
@@ -16703,7 +17785,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dadurch werden die Konten vom YubiKey entfernt. Sie können danach keine Codes mehr für sie erzeugen."
+            "value" : "Dadurch werden die Konten vom YubiKey entfernt. Du kannst danach keine Codes mehr für sie erzeugen."
           }
         },
         "fr" : {
@@ -16731,7 +17813,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Diese Einstellung wird von Deinem YubiKey nicht unterstützt."
+            "value" : "Diese Einstellung wird von deinem YubiKey nicht unterstützt."
           }
         },
         "fr" : {
@@ -16782,42 +17864,12 @@
         }
       }
     },
-    "This version of iOS does not support operations with the YubiKey over NFC" : {
-      "comment" : "Not supported",
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Diese Version von iOS unterstützt keine Operationen mit dem YubiKey über NFC"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cette version d'iOS ne prend pas en charge les opérations avec YubiKey via NFC"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "このバージョンのiOSでは、NFCでのYubiKeyを使用した操作はサポートされていません"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Táto verzia iOS nepodporuje operácie s YubiKey cez NFC"
-          }
-        }
-      }
-    },
     "This will irrevocably delete all OATH TOTP/HOTP accounts from your YubiKey." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dadurch werden alle OATH TOTP/HOTP-Konten unwiderruflich von Deinem YubiKey gelöscht."
+            "value" : "Dadurch werden alle OATH TOTP/HOTP-Konten unwiderruflich von deinem YubiKey gelöscht."
           }
         },
         "fr" : {
@@ -16845,7 +17897,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dadurch werden alle U2F- und FIDO2-Konten, einschließlich der Passkeys, unwiderruflich von Deinem YubiKey gelöscht."
+            "value" : "Dadurch werden alle U2F- und FIDO2-Konten, einschließlich der Passkeys, unwiderruflich von deinem YubiKey gelöscht."
           }
         },
         "fr" : {
@@ -16903,7 +17955,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Um ein Konto zu einem FIPS-Schlüssel hinzuzufügen, musst Du zunächst ein Passwort für die OATH-Anwendung festlegen."
+            "value" : "Um ein Konto zu einem FIPS-Schlüssel hinzuzufügen, musst du zunächst ein Passwort für die OATH-Anwendung festlegen."
           }
         },
         "fr" : {
@@ -17017,7 +18069,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Um Konten auch in Ente Auth zu speichern, wählen Sie im Menü „Aus Ente Auth synchronisieren“ und melden Sie sich mit aktiviertem „Angemeldet bleiben“ an."
+            "value" : "Um Konten auch in Ente Auth zu speichern, wähle im Menü „Aus Ente Auth synchronisieren“ und melde dich mit aktiviertem „Angemeldet bleiben“ an."
           }
         },
         "fr" : {
@@ -17236,12 +18288,70 @@
         }
       }
     },
+    "Touch is no longer required" : {
+      "comment" : "OATH NFC after turning off Require touch",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Berührung ist nicht mehr erforderlich"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le toucher n’est plus requis"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "タッチが不要になりました"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dotyk už nie je povinný"
+          }
+        }
+      }
+    },
+    "Touch is now required" : {
+      "comment" : "OATH NFC after turning on Require touch",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Berührung ist jetzt erforderlich"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le toucher est maintenant requis"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "タッチが必要になりました"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dotyk je teraz povinný"
+          }
+        }
+      }
+    },
     "Touch key time out." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zeitüberschreitung um Deinen YubiKey zu beühren."
+            "value" : "Zeitüberschreitung beim Berühren deines YubiKey."
           }
         },
         "fr" : {
@@ -17299,7 +18409,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Berühren Sie die Taste am YubiKey, um den Code für %@ zu erhalten."
+            "value" : "Berühre die Taste am YubiKey, um den Code für %@ zu erhalten."
           }
         },
         "fr" : {
@@ -17328,7 +18438,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Berühren Sie Ihren YubiKey"
+            "value" : "Berühre deinen YubiKey"
           }
         },
         "fr" : {
@@ -17409,6 +18519,64 @@
         }
       }
     },
+    "Turn on Set Automatically in Settings > General > Date & Time." : {
+      "comment" : "How to fix the device's clock, on iPhone and iPad",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktiviere „Automatisch einstellen“ unter Einstellungen > Allgemein > Datum & Uhrzeit."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activez « Réglage automatique » dans Réglages > Général > Date et heure."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定 > 一般 > 日付と時刻 で「自動設定」をオンにしてください。"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapnite Nastaviť automaticky v Nastavenia > Všeobecné > Dátum a čas."
+          }
+        }
+      }
+    },
+    "Turn on setting the time automatically in System Settings > General > Date & Time." : {
+      "comment" : "How to fix the device's clock, on the Mac",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktiviere das automatische Einstellen der Uhrzeit unter Systemeinstellungen > Allgemein > Datum & Uhrzeit."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activez le réglage automatique de l'heure dans Réglages Système > Général > Date et heure."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "システム設定 > 一般 > 日付と時刻 で時刻の自動設定をオンにしてください。"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapnite automatické nastavenie času v Systémové nastavenia > Všeobecné > Dátum a čas."
+          }
+        }
+      }
+    },
     "Two-factor authentication" : {
       "comment" : "Ente two factor header",
       "localizations" : {
@@ -17468,7 +18636,6 @@
       }
     },
     "Unhandled Error" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -17494,7 +18661,8 @@
             "value" : "Nespracovaná chyba"
           }
         }
-      }
+      },
+      "comment" : "Keychain error without a message"
     },
     "Unknown account" : {
       "comment" : "Ente import unreadable account",
@@ -17616,7 +18784,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Entsperren Sie Oriel OTP und versuchen Sie es erneut."
+            "value" : "Entsperre Oriel OTP und versuche es erneut."
           }
         },
         "fr" : {
@@ -17645,7 +18813,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Entsperren Sie Oriel OTP, um den Code zu kopieren."
+            "value" : "Entsperre Oriel OTP, um den Code zu kopieren."
           }
         },
         "fr" : {
@@ -17703,7 +18871,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Entsperre Dein Gerät, um Oriel OTP zu öffnen."
+            "value" : "Entsperre dein Gerät, um Oriel OTP zu öffnen."
           }
         },
         "fr" : {
@@ -17877,7 +19045,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Verwenden Sie mindestens %lld Zeichen für Ihr Passwort."
+            "value" : "Verwende mindestens %lld Zeichen für dein Passwort."
           }
         },
         "fr" : {
@@ -17935,7 +19103,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verwende Deinen PUK-Code, um die PIN zurückzusetzen."
+            "value" : "Verwende deinen PUK-Code, um die PIN zurückzusetzen."
           }
         },
         "fr" : {
@@ -18279,7 +19447,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Solange der YubiKey verbunden ist, wird die Bildschirmtastatur nicht angezeigt. Um die Tastatur anzuzeigen, musst Du den YubiKey abziehen und erneut verbinden."
+            "value" : "Solange der YubiKey verbunden ist, wird die Bildschirmtastatur nicht angezeigt. Um die Tastatur anzuzeigen, musst du den YubiKey abziehen und erneut verbinden."
           }
         },
         "fr" : {
@@ -18298,6 +19466,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kým je YubiKey vložený, klávesnica na obrazovke sa nezobrazí. Ak chcete zobraziť klávesnicu, musíte vybrať YubiKey a potom ho znova vložiť."
+          }
+        }
+      }
+    },
+    "Write the account to the YubiKey again from its copy in Ente Auth or on this device, with the new setting" : {
+      "comment" : "Toolbar help",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Das Konto mit der neuen Einstellung aus seiner Kopie in Ente Auth oder auf diesem Gerät erneut auf den YubiKey schreiben"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Réécrire le compte sur la YubiKey à partir de sa copie dans Ente Auth ou sur cet appareil, avec le nouveau réglage"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ente Authまたはこのデバイス上のコピーから、新しい設定でアカウントをYubiKeyに書き込み直します"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Znova zapísať účet na YubiKey z jeho kópie v Ente Auth alebo v tomto zariadení s novým nastavením"
           }
         }
       }
@@ -18481,7 +19678,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ihre Konten werden Ende-zu-Ende-verschlüsselt vom alten auf den neuen Server kopiert. Vom alten Server wird nichts gelöscht. Wenn Sie den neuen Server selbst hosten, können Sie im nächsten Schritt ein Konto darauf erstellen."
+            "value" : "Deine Konten werden Ende-zu-Ende-verschlüsselt vom alten auf den neuen Server kopiert. Vom alten Server wird nichts gelöscht. Wenn du den neuen Server selbst hostest, kannst du im nächsten Schritt ein Konto darauf erstellen."
           }
         },
         "fr" : {
@@ -18510,7 +19707,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ihre Konten werden auf den neuen Server kopiert und bleiben auf dem alten. Sonst ändert sich auf diesem Gerät nichts."
+            "value" : "Deine Konten werden auf den neuen Server kopiert und bleiben auf dem alten. Sonst ändert sich auf diesem Gerät nichts."
           }
         },
         "fr" : {
@@ -18539,7 +19736,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ihre Konten werden kopiert, danach synchronisiert dieses Gerät mit dem neuen Server statt mit %@. Die Konten bleiben auf dem alten Server, und Ihre anderen Geräte nutzen ihn weiter, bis Sie sich dort beim neuen Server anmelden."
+            "value" : "Deine Konten werden kopiert, danach synchronisiert dieses Gerät mit dem neuen Server statt mit %@. Die Konten bleiben auf dem alten Server, und deine anderen Geräte nutzen ihn weiter, bis du dich dort beim neuen Server anmeldest."
           }
         },
         "fr" : {
@@ -18568,7 +19765,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ihre Konten haben sich während des Umzugs geändert. Es wurde nichts umgestellt. Versuchen Sie es erneut, um auch die Änderungen zu kopieren."
+            "value" : "Deine Konten haben sich während des Umzugs geändert. Es wurde nichts umgestellt. Versuche es erneut, um auch die Änderungen zu kopieren."
           }
         },
         "fr" : {
@@ -18597,7 +19794,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ihre E-Mail-Adresse und Ihre Anmeldeanfragen werden an Ente oder an Ihren eigenen Server gesendet. Ihre Ente-Auth-Konten sind Ende-zu-Ende-verschlüsselt und werden nur auf diesem Gerät entschlüsselt, und Ihr Passwort verlässt es nie. Wenn Sie angemeldet bleiben, werden die Konten auf diesem Gerät aufbewahrt und mit denen Ihres YubiKey aufgelistet, und Konten, die Sie hier hinzufügen, umbenennen, anheften oder löschen, werden auch in Ente Auth geändert."
+            "value" : "Deine E-Mail-Adresse und deine Anmeldeanfragen werden an Ente oder an deinen eigenen Server gesendet. Deine Ente-Auth-Konten sind Ende-zu-Ende-verschlüsselt und werden nur auf diesem Gerät entschlüsselt, und dein Passwort verlässt es nie. Wenn du angemeldet bleibst, werden die Konten auf diesem Gerät aufbewahrt und mit denen deines YubiKey aufgelistet, und Konten, die du hier hinzufügst, umbenennst, anheftest oder löschst, werden auch in Ente Auth geändert."
           }
         },
         "fr" : {
@@ -18626,7 +19823,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ihre Ente-Auth-Konten werden verschlüsselt auf diesem Gerät aufbewahrt und mit denen Ihres YubiKey aufgelistet, sodass ihre Codes auch offline funktionieren. Sie werden mit Ente synchronisiert, wenn die App geöffnet wird, nach jeder Änderung und wenn Sie die Liste aktualisieren. Wählen Sie „Konten synchronisieren“, um Konten für Ihren YubiKey auszuwählen."
+            "value" : "Deine Ente-Auth-Konten werden verschlüsselt auf diesem Gerät aufbewahrt und mit denen deines YubiKey aufgelistet, sodass ihre Codes auch offline funktionieren. Sie werden mit Ente synchronisiert, wenn die App geöffnet wird, nach jeder Änderung und wenn du die Liste aktualisierst. Wähle „Konten synchronisieren“, um Konten für deinen YubiKey auszuwählen."
           }
         },
         "fr" : {
@@ -18684,7 +19881,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ihr Passwort verlässt dieses Gerät nie, und Ihr Server kann es nicht zurücksetzen. Ein Code wird an diese E-Mail-Adresse gesendet oder in das Protokoll Ihres Servers geschrieben, wenn er keine E-Mails senden kann."
+            "value" : "Dein Passwort verlässt dieses Gerät nie, und dein Server kann es nicht zurücksetzen. Ein Code wird an diese E-Mail-Adresse gesendet oder in das Protokoll deines Servers geschrieben, wenn er keine E-Mails senden kann."
           }
         },
         "fr" : {
@@ -18741,7 +19938,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deine Anmeldedaten sowie eine eventuell festgelegte PIN werden von diesem YubiKey entfernt. Stelle bitte sicher, dass Du diese Anmeldedaten zunächst auf den jeweiligen Websites deaktivierst, um zu vermeiden, dass Du Dich aus Deinen Konten aussperrst."
+            "value" : "Deine Anmeldedaten sowie eine eventuell festgelegte PIN werden von diesem YubiKey entfernt. Stelle bitte sicher, dass du diese Anmeldedaten zunächst auf den jeweiligen Websites deaktivierst, um zu vermeiden, dass du dich aus deinen Konten aussperrst."
           }
         },
         "fr" : {
@@ -18799,7 +19996,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ihr Wiederherstellungsschlüssel"
+            "value" : "Dein Wiederherstellungsschlüssel"
           }
         },
         "fr" : {
@@ -18828,7 +20025,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ihre Sitzung und der Schlüssel, der Ihre Ente-Auth-Konten entschlüsselt, werden im Schlüsselbund dieses Mac gespeichert, geschützt durch Touch ID oder das Passwort Ihres Mac. Eine Kopie der Konten wird auf diesem Mac aufbewahrt, verschlüsselt mit einem Schlüssel, der ihn nie verlässt. Ihr Ente-Passwort wird nie gespeichert."
+            "value" : "Deine Sitzung und der Schlüssel, der deine Ente-Auth-Konten entschlüsselt, werden im Schlüsselbund dieses Mac gespeichert, geschützt durch Touch ID oder das Passwort deines Mac. Eine Kopie der Konten wird auf diesem Mac aufbewahrt, verschlüsselt mit einem Schlüssel, der ihn nie verlässt. Dein Ente-Passwort wird nie gespeichert."
           }
         },
         "fr" : {
@@ -18857,7 +20054,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ihre Sitzung und der Schlüssel, der Ihre Ente-Auth-Konten entschlüsselt, werden im Schlüsselbund dieses Geräts gespeichert, geschützt durch Face ID oder Touch ID. Eine Kopie der Konten wird auf diesem Gerät aufbewahrt, verschlüsselt mit einem Schlüssel, der es nie verlässt. Ihr Ente-Passwort wird nie gespeichert."
+            "value" : "Deine Sitzung und der Schlüssel, der deine Ente-Auth-Konten entschlüsselt, werden im Schlüsselbund dieses Geräts gespeichert, geschützt durch Face ID oder Touch ID. Eine Kopie der Konten wird auf diesem Gerät aufbewahrt, verschlüsselt mit einem Schlüssel, der es nie verlässt. Dein Ente-Passwort wird nie gespeichert."
           }
         },
         "fr" : {
@@ -18905,35 +20102,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "YubiKey"
-          }
-        }
-      }
-    },
-    "YubiKey Account" : {
-      "comment" : "Shortcuts type name",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "YubiKey-Konto"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Compte YubiKey"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "YubiKeyアカウント"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Účet YubiKey"
           }
         }
       }
@@ -19709,6 +20877,209 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : ", "
+          }
+        }
+      }
+    },
+    "This file isn't an export this app can read. Export from Google Authenticator, Aegis, 2FAS or Raivo, or choose a text file of otpauth links." : {
+      "comment" : "Import error",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Datei ist kein Export, den die App lesen kann. Exportiere aus Google Authenticator, Aegis, 2FAS oder Raivo, oder wähle eine Textdatei mit otpauth-Links."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce fichier n’est pas un export que l’app sait lire. Exportez depuis Google Authenticator, Aegis, 2FAS ou Raivo, ou choisissez un fichier texte de liens otpauth."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このファイルは、このアプリで読み込めるエクスポートではありません。Google Authenticator、Aegis、2FAS、Raivoからエクスポートするか、otpauthリンクのテキストファイルを選択してください。"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tento súbor nie je export, ktorý aplikácia vie prečítať. Exportujte z Google Authenticator, Aegis, 2FAS alebo Raivo, alebo vyberte textový súbor s odkazmi otpauth."
+          }
+        }
+      }
+    },
+    "This %@ export is encrypted. Export it again without encryption, import it, then delete the file." : {
+      "comment" : "Import error. The placeholder is the name of another authenticator app, e.g. Aegis.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser %@-Export ist verschlüsselt. Exportiere erneut ohne Verschlüsselung, importiere ihn und lösche dann die Datei."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cet export %@ est chiffré. Exportez-le à nouveau sans chiffrement, importez-le, puis supprimez le fichier."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この%@のエクスポートは暗号化されています。暗号化せずにもう一度エクスポートしてから読み込み、その後ファイルを削除してください。"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tento export z %@ je zašifrovaný. Exportujte ho znova bez šifrovania, importujte ho a potom súbor vymažte."
+          }
+        }
+      }
+    },
+    "There are no accounts in this file." : {
+      "comment" : "Import error",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Datei enthält keine Konten."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce fichier ne contient aucun compte."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このファイルにはアカウントがありません。"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V tomto súbore nie sú žiadne účty."
+          }
+        }
+      }
+    },
+    "Import from another app…" : {
+      "comment" : "Backup settings button that imports accounts exported by another authenticator app",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus anderer App importieren …"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importer depuis une autre app…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ほかのアプリから読み込む…"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importovať z inej aplikácie…"
+          }
+        }
+      }
+    },
+    "Import reads exports from Google Authenticator (a screenshot of its QR code), Aegis, 2FAS and Raivo without encryption, and text files of otpauth links. The accounts are saved on this device. Delete the export afterwards: anyone with it has the accounts." : {
+      "comment" : "Backup settings footer about importing from another authenticator app",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importieren liest Exporte aus Google Authenticator (ein Bildschirmfoto seines QR-Codes), Aegis, 2FAS und Raivo ohne Verschlüsselung sowie Textdateien mit otpauth-Links. Die Konten werden auf diesem Gerät gespeichert. Lösche den Export danach: Wer ihn hat, hat die Konten."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’import lit les exports de Google Authenticator (une capture d’écran de son code QR), d’Aegis, de 2FAS et de Raivo sans chiffrement, ainsi que les fichiers texte de liens otpauth. Les comptes sont enregistrés sur cet appareil. Supprimez ensuite l’export : quiconque l’a dispose des comptes."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "読み込みでは、Google Authenticator（QRコードのスクリーンショット）、暗号化していないAegis、2FAS、Raivoのエクスポート、otpauthリンクのテキストファイルを読み込めます。アカウントはこのデバイスに保存されます。エクスポートは後で削除してください。持っている人は誰でもアカウントを使えます。"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import číta exporty z Google Authenticator (snímka obrazovky jeho QR kódu), Aegis, 2FAS a Raivo bez šifrovania a textové súbory s odkazmi otpauth. Účty sa uložia do tohto zariadenia. Export potom vymažte: ktokoľvek ho má, má aj účty."
+          }
+        }
+      }
+    },
+    "Accounts imported: %lld" : {
+      "comment" : "Import result. The placeholder is a number.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importierte Konten: %lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comptes importés : %lld"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "読み込んだアカウント: %lld"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importované účty: %lld"
+          }
+        }
+      }
+    },
+    "This QR code is an export from Google Authenticator. To import its accounts, take a screenshot of it, then choose Import from another app in Settings." : {
+      "comment" : "Scan QR code error for a Google Authenticator export",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser QR-Code ist ein Export aus Google Authenticator. Um seine Konten zu importieren, mache ein Bildschirmfoto davon und wähle dann in den Einstellungen „Aus anderer App importieren“."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce code QR est un export de Google Authenticator. Pour importer ses comptes, faites-en une capture d’écran, puis choisissez Importer depuis une autre app dans les réglages."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このQRコードはGoogle Authenticatorのエクスポートです。アカウントを読み込むには、スクリーンショットを撮ってから、設定で「ほかのアプリから読み込む」を選択してください。"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tento QR kód je export z Google Authenticator. Ak chcete importovať jeho účty, urobte z neho snímku obrazovky a potom v nastaveniach vyberte Importovať z inej aplikácie."
           }
         }
       }

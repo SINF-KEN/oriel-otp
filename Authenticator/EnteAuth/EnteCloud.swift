@@ -30,7 +30,7 @@ import YubiKit
 /// list is pulled down, after each change made here and when the network comes back with changes waiting.
 @Observable final class EnteCloud {
 
-    static let shared = EnteCloud(autoFill: .shared, device: .shared)
+    static let shared = EnteCloud(autoFill: .shared, device: .shared, serverClock: .shared)
 
     enum AddResult: Equatable {
         case added
@@ -49,6 +49,9 @@ import YubiKit
     private(set) var isSyncing = false
     /// The last error of a sync the user asked for, or the session being rejected.
     var error: Error?
+    /// How far this device's clock was from Ente's at the last sync, when it's too far off for codes to work. Positive
+    /// when the device is behind.
+    private(set) var clockSkew: TimeInterval?
 
     /// Called after the vault changed.
     @ObservationIgnored var onChange: (() -> Void)?
@@ -56,6 +59,8 @@ import YubiKit
     @ObservationIgnored private let store: EnteSessionStore
     @ObservationIgnored private let storage: EnteVaultStorage
     @ObservationIgnored private let urlSession: URLSession
+    /// The server's time, read from the answers of the syncs.
+    @ObservationIgnored private let serverClock: EnteServerClock
     @ObservationIgnored private let watch: WatchAccountSync
     /// Nil in the tests, which mustn't change the accounts AutoFill uses.
     @ObservationIgnored private let autoFill: AutoFillAccountSync?
@@ -73,12 +78,19 @@ import YubiKit
     /// The vault file couldn't be read because the device was locked, or the accounts only it has couldn't be kept on
     /// the device before discarding it. Nothing is written over the file until it is read again.
     @ObservationIgnored private var isVaultLocked = false
+    /// The vault file can't be read at all, e.g. it was written by a later version of the app. It is set aside before
+    /// the first save rather than written over: it may hold accounts that were never uploaded.
+    @ObservationIgnored private var isVaultUnreadable = false
 
-    init(store: EnteSessionStore = EnteSessionStore(), storage: EnteVaultStorage = EnteVaultFile(), session: URLSession = .ente,
-         watch: WatchAccountSync = .shared, autoFill: AutoFillAccountSync? = nil, device: DeviceAccounts? = nil) {
+    init(
+        store: EnteSessionStore = EnteSessionStore(), storage: EnteVaultStorage = EnteVaultFile(), session: URLSession = .ente,
+        watch: WatchAccountSync = .shared, autoFill: AutoFillAccountSync? = nil, device: DeviceAccounts? = nil,
+        serverClock: EnteServerClock = EnteServerClock()
+    ) {
         self.store = store
         self.storage = storage
         self.urlSession = session
+        self.serverClock = serverClock
         self.watch = watch
         self.autoFill = autoFill
         self.device = device
@@ -96,13 +108,22 @@ import YubiKit
         let vault: EnteVault?
         do {
             vault = try storage.load()
-        } catch EnteVaultError.unavailable {
+        } catch EnteVaultError.unreadable {
+            // Its key is gone or it can't be decoded, which reading it again won't change. The first sync fills a
+            // new vault, and the file is kept next to it.
+            vault = nil
+            isVaultUnreadable = true
+            if saved != nil {
+                error = EnteVaultError.unreadable
+            }
+        } catch {
+            // The device is locked, or the keychain failed for now. Taking that for "no vault" would write an empty
+            // one over the file.
             isVaultLocked = true
             return
-        } catch {
-            vault = nil
         }
         isVaultLocked = false
+        recoverSetAsideVaults()
         if let vault, saved.map({ vault.belongs(email: $0.email, server: $0.server) }) != true {
             // Signed out while the vault was kept, or the vault of another account. It is discarded once the accounts
             // only it has are on the device.
@@ -111,7 +132,7 @@ import YubiKit
                 return
             }
             if saved == nil {
-                storage.remove()
+                removeFile()
             }
         }
         if let saved {
@@ -122,6 +143,32 @@ import YubiKit
                 self.vault = EnteVault(email: saved.email, server: saved.server)
             }
         }
+    }
+
+    /// Puts the accounts that never reached Ente from vault files set aside earlier on this device, once those files
+    /// can be read, e.g. after the app that wrote them is installed again. Their other accounts are on Ente's server.
+    private func recoverSetAsideVaults() {
+        storage.recoverSetAside { vault in
+            guard keepAccountsNeverUploaded(of: vault) else { throw EnteVaultError.unavailable }
+        }
+    }
+
+    /// Saves the vault, moving a file that couldn't be read out of the way first.
+    private func save(_ vault: EnteVault) throws {
+        if isVaultUnreadable {
+            try storage.setAside()
+            isVaultUnreadable = false
+        }
+        try storage.save(vault)
+    }
+
+    /// Deletes the vault file, except one that couldn't be read, which is set aside.
+    private func removeFile() {
+        if isVaultUnreadable {
+            guard (try? storage.setAside()) != nil else { return }
+            isVaultUnreadable = false
+        }
+        storage.remove()
     }
 
     /// Reads the vault if it couldn't be read before because the device was locked.
@@ -167,8 +214,11 @@ import YubiKit
     nonisolated private static func codes(in vault: EnteVault?) -> [EnteCode] {
         (vault?.items ?? []).compactMap { item -> EnteCode? in
             guard let rawData = item.rawData else {
-                return EnteCode(id: item.id, issuer: nil, accountName: String(localized: "Unknown account", comment: "Ente import unreadable account"),
-                                template: nil, unsupportedReason: String(localized: "This account could not be decrypted.", comment: "Ente import undecryptable account"))
+                return EnteCode(
+                    id: item.id, issuer: nil, accountName: String(localized: "Unknown account", comment: "Ente import unreadable account"),
+                    template: nil,
+                    unsupportedReason: String(
+                        localized: "This account could not be decrypted.", comment: "Ente import undecryptable account"))
             }
             return EnteCodeParser.parse(id: item.id, rawData: rawData)
         }
@@ -188,7 +238,7 @@ import YubiKit
             replaceVault(with: EnteVault(email: session.email, server: session.server))
         } else {
             // A sync that changes nothing doesn't send them, and they may have changed while the session was locked.
-            watch.send(codes)
+            updateWatch()
         }
         startMonitoringNetwork()
     }
@@ -199,9 +249,11 @@ import YubiKit
         session = nil
         guard vault != nil else {
             if !isVaultLocked {
-                storage.remove()
+                removeFile()
             }
-            autoFill?.remove()
+            // Keeps the accounts on this device.
+            updateAutoFill()
+            updateWatch()
             return
         }
         replaceVault(with: nil)
@@ -218,9 +270,9 @@ import YubiKit
         }
         self.vault = vault
         if let vault {
-            try? storage.save(vault)
+            try? save(vault)
         } else {
-            storage.remove()
+            removeFile()
         }
         changed()
     }
@@ -260,7 +312,8 @@ import YubiKit
         }
         session = nil
         store.forgetSession()
-        watch.disable()
+        // The watch keeps the accounts on this device.
+        updateWatch()
         if showsError {
             error = EnteSyncError(EnteAuthenticatorSyncError.signedOut)
         }
@@ -310,6 +363,7 @@ import YubiKit
         let task = Task {
             _ = await previous?.result
             self.queuedSync = nil
+            defer { self.updateClockSkew() }
             try await self.performSync(session)
         }
         queuedSync = task
@@ -317,12 +371,19 @@ import YubiKit
         return task
     }
 
+    private func updateClockSkew() {
+        let skew = serverClock.measurement?.skew
+        if skew != clockSkew {
+            clockSkew = skew
+        }
+    }
+
     private func performSync(_ session: EnteSavedSession) async throws {
         guard let vault, vault.belongs(to: session) else { return }
         isSyncing = true
         defer { isSyncing = false }
         let generation = generation
-        let api = try EnteAPIClient(server: session.server, session: urlSession)
+        let api = try EnteAPIClient(server: session.server, session: urlSession, clock: serverClock)
 
         let changes = try await EnteAuthenticatorSync.changes(api: api, token: session.token, since: vault.lastSyncTime)
         let pulled = await Self.decrypt(changes.entities, authenticatorKey: session.authenticatorKey)
@@ -344,8 +405,9 @@ import YubiKit
             if let entityID = item.entityID {
                 do {
                     try await EnteAuthenticatorSync.signedIn {
-                        try await api.updateAuthenticatorEntity(token: session.token, id: entityID, encryptedData: encrypted.encryptedData,
-                                                                header: encrypted.header)
+                        try await api.updateAuthenticatorEntity(
+                            token: session.token, id: entityID, encryptedData: encrypted.encryptedData,
+                            header: encrypted.header)
                     }
                 } catch EnteAPIError.http(statusCode: 404) {
                     // Deleted on another device since the pull. Deleting wins over the change made here.
@@ -357,8 +419,9 @@ import YubiKit
                 try update { $0.markUploaded(id, rawData: rawData, created: nil) }
             } else {
                 let created = try await EnteAuthenticatorSync.signedIn {
-                    try await api.createAuthenticatorEntity(token: session.token, encryptedData: encrypted.encryptedData,
-                                                            header: encrypted.header)
+                    try await api.createAuthenticatorEntity(
+                        token: session.token, encryptedData: encrypted.encryptedData,
+                        header: encrypted.header)
                 }
                 guard generation == self.generation else { throw CancellationError() }
                 try update { $0.markUploaded(id, rawData: rawData, created: created) }
@@ -367,7 +430,8 @@ import YubiKit
     }
 
     @concurrent private static func decrypt(_ entities: [EnteAuthenticatorEntity], authenticatorKey: Data)
-        async -> [(entity: EnteAuthenticatorEntity, rawData: String?)] {
+        async -> [(entity: EnteAuthenticatorEntity, rawData: String?)]
+    {
         entities.map { ($0, EnteAuthenticatorSync.decrypt($0, authenticatorKey: authenticatorKey)) }
     }
 
@@ -378,7 +442,7 @@ import YubiKit
         let before = vault
         change(&vault)
         guard vault != before else { return }
-        try storage.save(vault)
+        try save(vault)
         self.vault = vault
         changed()
     }
@@ -386,19 +450,41 @@ import YubiKit
     private func changed() {
         onChange?()
         updateAutoFill()
-        // The watch shows what is in the vault. It's only sent while the session is unlocked, i.e. it is still valid.
-        if session != nil, watch.isEnabled {
-            watch.send(codes)
-        }
+        updateWatch()
     }
 
-    /// AutoFill uses what is in the vault, also while the session is locked: the codes are calculated on the device.
-    private func updateAutoFill() {
-        if let vault {
-            autoFill?.update { Self.codes(in: vault) }
-        } else {
+    /// AutoFill uses what is in the vault, also while the session is locked, and the accounts on this device: the codes
+    /// are calculated on the device. Called again when the accounts on this device change.
+    func updateAutoFill() {
+        // Until the accounts on this device can be read, e.g. after a launch in the background on a locked device, they
+        // look like none, and writing that would take them out of AutoFill with the websites chosen for them. They're
+        // written once they can be read, as `DeviceAccounts.loadIfLocked` calls its `onChange`.
+        guard device?.isLocked != true else { return }
+        let deviceItems = device?.storedItems ?? []
+        if vault == nil && deviceItems.isEmpty {
             autoFill?.remove()
+            return
         }
+        let vault = vault
+        autoFill?.update { Self.codes(in: vault) + DeviceAccounts.codes(of: deviceItems) }
+    }
+
+    /// The Apple Watch gets the time-based accounts on this device, and the vault's while there is a session for it:
+    /// once the session is signed out of or rejected, they're taken off the watch. Called again when the accounts on
+    /// this device change. Nothing is sent until they can be read, as they would look like none.
+    func updateWatch() {
+        guard watch.isEnabled, device?.isLocked != true else { return }
+        let vaultCodes = hasSession(for: vault) ? codes : []
+        watch.send(vaultCodes + DeviceAccounts.codes(of: device?.storedItems ?? []))
+    }
+
+    /// The session in memory, or a saved one for the vault that hasn't been unlocked yet: the watch already has the
+    /// vault's accounts, and a change made here meanwhile shouldn't take them off it.
+    private func hasSession(for vault: EnteVault?) -> Bool {
+        guard let vault else { return false }
+        if let session { return vault.belongs(to: session) }
+        guard let saved = store.savedAccount, saved.hasSession else { return false }
+        return vault.belongs(email: saved.email, server: saved.server)
     }
 
     /// Syncs when the network comes back with changes waiting to be uploaded.
@@ -421,8 +507,9 @@ import YubiKit
     /// Adds an account to the vault and uploads it, unless the vault has one with the same name.
     func add(_ template: YubiKitOATHSession.CredentialTemplate) throws -> AddResult {
         guard vault != nil else { throw EnteAuthenticatorSyncError.signedOut }
-        let credentialId = OATHCredentialId.key(accountName: template.name, issuer: template.issuer,
-                                                period: UInt(template.type.period ?? 0), isTOTP: template.type.period != nil)
+        let credentialId = OATHCredentialId.key(
+            accountName: template.name, issuer: template.issuer,
+            period: UInt(template.type.period ?? 0), isTOTP: template.type.period != nil)
         guard !codes.contains(where: { $0.credentialId == credentialId }) else { return .alreadyPresent }
         return try insert(rawData: String(decoding: try EnteCodeExporter.rawData(for: template), as: UTF8.self))
     }
@@ -432,7 +519,8 @@ import YubiKit
     func add(rawData: String) throws -> AddResult {
         guard vault != nil else { throw EnteAuthenticatorSyncError.signedOut }
         if let credentialId = EnteCodeParser.parse(id: "", rawData: rawData)?.credentialId,
-           codes.contains(where: { $0.credentialId == credentialId }) {
+            codes.contains(where: { $0.credentialId == credentialId })
+        {
             return .alreadyPresent
         }
         return try insert(rawData: rawData)
@@ -449,10 +537,9 @@ import YubiKit
         try edit(id) { $0.rename(issuer: issuer, accountName: accountName) }
     }
 
-    /// A pin that can't be saved is simply gone at the next launch, so it isn't reported.
-    func setPinned(_ id: String, _ isPinned: Bool) {
+    func setPinned(_ id: String, _ isPinned: Bool) throws {
         guard let code = code(of: id), code.isPinned != isPinned else { return }
-        try? edit(id) { $0.isPinned = isPinned }
+        try edit(id) { $0.isPinned = isPinned }
     }
 
     /// Files the account under the tags, which Ente Auth shows too.

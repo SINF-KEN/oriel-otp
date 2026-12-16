@@ -20,9 +20,9 @@ import Observation
 import YubiKit
 
 enum FidoViewModelError: Error, LocalizedError {
-    
+
     case usbNotSupported, locked, pinsDoNotMatch, severalKeys, fidoNotFound
-    
+
     public var errorDescription: String? {
         switch self {
         case .pinsDoNotMatch:
@@ -40,16 +40,16 @@ enum FidoViewModelError: Error, LocalizedError {
 }
 
 @Observable class FIDOPINViewModel {
-    
+
     var state: PINState = .unknown
     var isProcessing: Bool = false
     var pincomplexity: Bool = false
     var minPinLength: UInt = 4
-    
+
     enum PINState: Equatable {
-        
+
         case unknown, notSet, set, error(Error), keyRemoved, didSet, didChange
-        
+
         static func == (lhs: FIDOPINViewModel.PINState, rhs: FIDOPINViewModel.PINState) -> Bool {
             switch (lhs, rhs) {
             case (.unknown, .unknown):
@@ -70,7 +70,7 @@ enum FidoViewModelError: Error, LocalizedError {
                 return false
             }
         }
-        
+
         func isBlocked() -> Bool {
             if case .pinAuthBlocked = ctapError { return true }
             return false
@@ -121,10 +121,10 @@ enum FidoViewModelError: Error, LocalizedError {
             do {
                 let connection = try await ConnectionManager.shared.anyConnection()
                 #if os(iOS)
-                guard !(connection is USBSmartCardConnection) else {
-                    state = .error(FidoViewModelError.usbNotSupported)
-                    return
-                }
+                    guard !(connection is USBSmartCardConnection) else {
+                        state = .error(FidoViewModelError.usbNotSupported)
+                        return
+                    }
                 #endif
                 watchForRemoval(of: connection)
                 let deviceInfo = try await connection.managementSession().getDeviceInfo()
@@ -150,7 +150,7 @@ enum FidoViewModelError: Error, LocalizedError {
                         }
                     }
                 }
-            } catch where error.isNFCCancelledByUser {
+            } catch  where error.isNFCCancelledByUser {
                 // The user dismissed the NFC sheet.
             } catch {
                 let error = LocalizedErrorWrapper(error: error)
@@ -163,22 +163,24 @@ enum FidoViewModelError: Error, LocalizedError {
     /// Runs `body` with a FIDO2 session on the connection's YubiKey. On the Mac a USB YubiKey's FIDO
     /// application is reached over the key's HID interface, which is closed when `body` returns.
     /// - Parameter deviceInfo: The key's device info, if already read.
-    private func withFIDO2Session<T>(on connection: SmartCardConnection,
-                                     deviceInfo: DeviceInfo? = nil,
-                                     _ body: (CTAP2.Session) async throws -> T) async throws -> T {
+    private func withFIDO2Session<T>(
+        on connection: SmartCardConnection,
+        deviceInfo: DeviceInfo? = nil,
+        _ body: (CTAP2.Session) async throws -> T
+    ) async throws -> T {
         #if os(macOS)
-        if connection is USBSmartCardConnection {
-            let deviceInfo = if let deviceInfo { deviceInfo } else { await connection.deviceInfo() }
-            let fidoConnection = try await ConnectionManager.shared.fidoConnection(matching: deviceInfo)
-            do {
-                let result = try await body(try await CTAP2.Session.makeSession(connection: fidoConnection))
-                await fidoConnection.close(error: nil)
-                return result
-            } catch {
-                await fidoConnection.close(error: nil)
-                throw error
+            if connection is USBSmartCardConnection {
+                let deviceInfo = if let deviceInfo { deviceInfo } else { await connection.deviceInfo() }
+                let fidoConnection = try await ConnectionManager.shared.fidoConnection(matching: deviceInfo)
+                do {
+                    let result = try await body(try await CTAP2.Session.makeSession(connection: fidoConnection))
+                    await fidoConnection.close(error: nil)
+                    return result
+                } catch {
+                    await fidoConnection.close(error: nil)
+                    throw error
+                }
             }
-        }
         #endif
         return try await body(try await connection.fido2Session())
     }

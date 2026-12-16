@@ -21,9 +21,9 @@ import Observation
 import YubiKit
 
 enum OATHViewModelError: Error, LocalizedError {
-    
+
     case wrongPassword, passwordsDoNotMatch
-    
+
     public var errorDescription: String? {
         switch self {
         case .wrongPassword:
@@ -35,15 +35,15 @@ enum OATHViewModelError: Error, LocalizedError {
 }
 
 @Observable class OATHPasswordViewModel {
-    
+
     var state: PasswordState = .unknown
     var isProcessing: Bool = false
     var isFipsKey: Bool = false
-    
+
     enum PasswordState: Equatable {
-        
+
         case unknown, notSet, set, error(Error), keyRemoved, didSet, didChange, didRemove
-        
+
         static func == (lhs: OATHPasswordViewModel.PasswordState, rhs: OATHPasswordViewModel.PasswordState) -> Bool {
             switch (lhs, rhs) {
             case (.unknown, .unknown):
@@ -66,7 +66,7 @@ enum OATHViewModelError: Error, LocalizedError {
                 return false
             }
         }
-        
+
         func isError() -> Bool {
             switch self {
             case (.error(_)):
@@ -91,7 +91,7 @@ enum OATHViewModelError: Error, LocalizedError {
             }
         }
     }
-    
+
     init() {
         Logger.allocation.debug("OATHPasswordViewModel: init")
     }
@@ -120,7 +120,7 @@ enum OATHViewModelError: Error, LocalizedError {
                 let session = try await connection.oathSession(deviceInfo: deviceInfo)
                 defer { ConnectionManager.shared.closeNFC(message: String(localized: "Password state read")) }
                 state = await session.hasAccessKey ? .set : .notSet
-            } catch where error.isNFCCancelledByUser {
+            } catch  where error.isNFCCancelledByUser {
                 // The user dismissed the NFC sheet.
             } catch {
                 let error = LocalizedErrorWrapper(error: error)
@@ -143,12 +143,14 @@ enum OATHViewModelError: Error, LocalizedError {
     }
 
     func setPassword(_ newPassword: String, repeated repeatedPassword: String) {
-        self.isProcessing = true
+        // A second tap while the YubiKey is being written would send the password twice.
+        guard !isProcessing else { return }
         self.state = .unknown
         guard newPassword == repeatedPassword else {
             self.state = .error(OATHViewModelError.passwordsDoNotMatch)
             return
         }
+        self.isProcessing = true
         Task {
             do {
                 let session = try await ConnectionManager.shared.anyConnection().oathSession()
@@ -164,7 +166,7 @@ enum OATHViewModelError: Error, LocalizedError {
     }
 
     func changePassword(old oldPassword: String, new newPassword: String?, repeated repeatedPassword: String?) {
-        self.isProcessing = true
+        guard !isProcessing else { return }
         self.state = .unknown
         guard newPassword == repeatedPassword else {
             // Wait until the next runloop to change the state so SwiftUI picks it up
@@ -174,6 +176,7 @@ enum OATHViewModelError: Error, LocalizedError {
             }
             return
         }
+        self.isProcessing = true
         Task {
             do {
                 let session = try await ConnectionManager.shared.anyConnection().oathSession()
@@ -191,7 +194,9 @@ enum OATHViewModelError: Error, LocalizedError {
                     try await session.deleteAccessKey()
                 }
                 self.state = newPassword != nil ? .didSet : .didRemove
-                ConnectionManager.shared.closeNFC(message: newPassword != nil ? String(localized: "Password has been changed") : String(localized: "Password has been removed"))
+                ConnectionManager.shared.closeNFC(
+                    message: newPassword != nil
+                        ? String(localized: "Password has been changed") : String(localized: "Password has been removed"))
             } catch {
                 self.state = .error(error)
                 ConnectionManager.shared.closeNFC(errorMessage: LocalizedErrorWrapper(error: error).localizedDescription)

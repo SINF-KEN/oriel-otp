@@ -39,10 +39,10 @@ import YubiKit
             }
         }
     }
-    /// The YubiKey's product name, nil if it couldn't be read.
-    private(set) var deviceName: String?
     /// Nil until it's been read, or when the YubiKey's OATH application is turned off.
     var oathStorage: OATHStorage?
+    /// The YubiKey's product name, nil if it couldn't be read.
+    private(set) var deviceName: String?
 
     @ObservationIgnored var resetDeviceInfoTask: Task<Void, Never>?
     @ObservationIgnored private var wiredConnectionsTask: Task<Void, Never>?
@@ -85,23 +85,15 @@ import YubiKit
             do {
                 let connection = try await ConnectionManager.shared.anyConnection()
                 try await readDevice(connection)
-                ConnectionManager.shared.closeNFC(message: String(localized: "Configuration read", comment: "NFC connection stopped message."))
-            } catch where error.isNFCCancelledByUser {
+                ConnectionManager.shared.closeNFC(
+                    message: String(localized: "Configuration read", comment: "NFC connection stopped message."))
+            } catch  where error.isNFCCancelledByUser {
                 // The user dismissed the NFC sheet.
             } catch {
                 Logger.connection.error("ConfigurationviewModel: got error: \(error)")
                 ConnectionManager.shared.closeNFC(errorMessage: LocalizedErrorWrapper(error: error).localizedDescription)
             }
         }
-    }
-
-    private func readDevice(_ connection: SmartCardConnection) async throws {
-        // Reading the name selects applications on the connection, so it comes before the session.
-        let deviceName = try? await connection.deviceName
-        let deviceInfo = try await connection.managementSession().getDeviceInfo()
-        self.deviceName = deviceName
-        self.deviceInfo = deviceInfo
-        self.oathStorage = await Self.oathStorage(connection: connection, deviceInfo: deviceInfo)
     }
 
     /// Counts the accounts on the YubiKey. A YubiKey locked with a password is unlocked with the saved one, unless it
@@ -113,11 +105,14 @@ import YubiKit
             let capacity = OATHSession.credentialCapacity(version: await session.version)
             do {
                 return OATHStorage(used: try await session.listCredentials().count, capacity: capacity)
-            } catch where error.isOATHAuthenticationRequired {
+            } catch  where error.isOATHAuthenticationRequired {
                 let preferences = PasswordPreferences()
                 guard let deviceId, preferences.useSavedPassword(keyIdentifier: deviceId),
-                      let accessKey: Data = try? await SecureStore(secureStoreQueryable: PasswordQueryable(service: "OATH")).getValue(for: deviceId),
-                      (try? await session.unlock(accessKey: accessKey)) != nil else {
+                    let accessKey: Data = try? await SecureStore(
+                        secureStoreQueryable: PasswordQueryable(service: KeychainService.oathPasswords)
+                    ).getValue(for: deviceId),
+                    (try? await session.unlock(accessKey: accessKey)) != nil
+                else {
                     return OATHStorage(used: nil, capacity: capacity)
                 }
                 return OATHStorage(used: try await session.listCredentials().count, capacity: capacity)
@@ -126,6 +121,15 @@ import YubiKit
             Logger.connection.error("ConfigurationViewModel: couldn't read the OATH storage: \(error)")
             return nil
         }
+    }
+
+    private func readDevice(_ connection: SmartCardConnection) async throws {
+        // Reading the name selects applications on the connection, so it comes before the session.
+        let deviceName = try? await connection.deviceName
+        let deviceInfo = try await connection.managementSession().getDeviceInfo()
+        self.deviceName = deviceName
+        self.deviceInfo = deviceInfo
+        self.oathStorage = await Self.oathStorage(connection: connection, deviceInfo: deviceInfo)
     }
 
     deinit {

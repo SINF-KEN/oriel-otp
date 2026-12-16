@@ -71,11 +71,11 @@ nonisolated struct AppLockConfiguration: Codable, Sendable, Equatable {
     /// the most common first, so these go first.
     private static let commonCodes: Set<String> = [
         "0852", "1004", "1984", "2000", "2001", "2020", "2580", "5683", "7410", "8520", "9630",
-        "112233", "123321", "147258", "159753", "258456", "520520", "654456", "789456",
+        "112233", "123321", "147258", "159753", "258456", "520520", "654456", "789456"
     ]
 
     /// Whether a code is among the first ones tried when guessing: all the same digit, a run up or down like 1234 or
-    /// 8765, a repeated pattern like 1212 or 123123, or another common one. Codes already set keep working, only new
+    /// 8765, a repeated pattern like 1212 or 123123, doubled digits like 1122, a year, a date, or another common one. Codes already set keep working, only new
     /// ones are checked.
     static func isEasyToGuess(code: String) -> Bool {
         let digits = code.compactMap(\.wholeNumberValue)
@@ -88,7 +88,31 @@ nonisolated struct AppLockConfiguration: Codable, Sendable, Equatable {
             let pattern = Array(digits.prefix(length))
             if (0..<digits.count).allSatisfy({ digits[$0] == pattern[$0 % length] }) { return true }
         }
-        return commonCodes.contains(code)
+        return commonCodes.contains(code) || isDoubledPairs(digits) || isYearOrDate(digits)
+    }
+
+    /// Two digits each written twice, e.g. 1122 or 7799, or three, e.g. 112233.
+    private static func isDoubledPairs(_ digits: [Int]) -> Bool {
+        digits.count % 2 == 0 && stride(from: 0, to: digits.count, by: 2).allSatisfy { digits[$0] == digits[$0 + 1] }
+    }
+
+    /// A year from 1900 to 2099 or a day of the year as MMDD or DDMM, and for six digits a date with a two-digit year
+    /// in any of the three orders. Birthdays and anniversaries are among the first codes tried.
+    private static func isYearOrDate(_ digits: [Int]) -> Bool {
+        func number(_ range: Range<Int>) -> Int { digits[range].reduce(0) { $0 * 10 + $1 } }
+        func isDay(month: Int, day: Int) -> Bool {
+            (1...12).contains(month) && (1...[31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][month - 1]).contains(day)
+        }
+        switch digits.count {
+        case 4:
+            let (first, second) = (number(0..<2), number(2..<4))
+            return first == 19 || first == 20 || isDay(month: first, day: second) || isDay(month: second, day: first)
+        case 6:
+            let (first, second, third) = (number(0..<2), number(2..<4), number(4..<6))
+            return isDay(month: second, day: first) || isDay(month: first, day: second) || isDay(month: second, day: third)
+        default:
+            return false
+        }
     }
 
     /// Whether `secret` is the code or password, compared in constant time.
@@ -103,10 +127,11 @@ nonisolated struct AppLockConfiguration: Codable, Sendable, Equatable {
         let password = Array(secret.precomposedStringWithCanonicalMapping.utf8).map { CChar(bitPattern: $0) }
         var derived = [UInt8](repeating: 0, count: 32)
         let status = salt.withUnsafeBytes { salt in
-            CCKeyDerivationPBKDF(CCPBKDFAlgorithm(kCCPBKDF2), password, password.count,
-                                 salt.bindMemory(to: UInt8.self).baseAddress, salt.count,
-                                 CCPseudoRandomAlgorithm(kCCPRFHmacAlgSHA256), UInt32(rounds),
-                                 &derived, derived.count)
+            CCKeyDerivationPBKDF(
+                CCPBKDFAlgorithm(kCCPBKDF2), password, password.count,
+                salt.bindMemory(to: UInt8.self).baseAddress, salt.count,
+                CCPseudoRandomAlgorithm(kCCPRFHmacAlgSHA256), UInt32(rounds),
+                &derived, derived.count)
         }
         precondition(status == kCCSuccess, "PBKDF2 failed")
         return Data(derived)
@@ -145,21 +170,28 @@ nonisolated struct AppLockProtectedData: Sendable {
     /// without those.
     static let app = AppLockProtectedData(
         exists: {
-            let files = [URL.applicationSupportDirectory.appending(components: "DeviceAccounts", "Accounts"),
-                         URL.applicationSupportDirectory.appending(components: "EnteAuth", "Vault"),
-                         URL.applicationSupportDirectory.appending(components: "Tags", "YubiKeyTags"),
-                         URL.applicationSupportDirectory.appending(components: "Favorites", "Favorites"),
-                         URL.applicationSupportDirectory.appending(components: "AutoFill", "Websites")]
+            let files =
+                [
+                    URL.applicationSupportDirectory.appending(components: "DeviceAccounts", "Accounts"),
+                    URL.applicationSupportDirectory.appending(components: "EnteAuth", "Vault"),
+                    URL.applicationSupportDirectory.appending(components: "Tags", "YubiKeyTags"),
+                    URL.applicationSupportDirectory.appending(components: "Favorites", "Favorites"),
+                    URL.applicationSupportDirectory.appending(components: "AutoFill", "Websites")
+                ]
                 + [AppGroup.containerURL?.appending(components: "AutoFill", "Accounts")].compactMap { $0 }
             return files.contains { FileManager.default.fileExists(atPath: $0.path(percentEncoded: false)) }
         },
         forget: {
-            for service in ["DeviceAccounts", "EnteAuth.Vault", "Tags", "Favorites", "AutoFill.Websites", "AutoFill.Accounts",
-                            "EnteAuth", "OATH"] {
-                var query: [String: Any] = [String(kSecClass): kSecClassGenericPassword, String(kSecAttrService): service]
-                #if os(macOS)
-                query[String(kSecUseDataProtectionKeychain)] = true
-                #endif
+            for service in [
+                KeychainService.deviceAccounts, KeychainService.enteVault, KeychainService.tags,
+                KeychainService.favorites, KeychainService.autoFillWebsites, KeychainService.autoFillAccounts,
+                KeychainService.enteSession, KeychainService.oathPasswords
+            ] {
+                let query: [String: Any] = [
+                    String(kSecClass): kSecClassGenericPassword,
+                    String(kSecAttrService): service,
+                    String(kSecUseDataProtectionKeychain): true
+                ]
                 SecItemDelete(query as CFDictionary)
             }
         })
@@ -172,14 +204,9 @@ nonisolated struct AppLockKeychain: AppLockStorage {
     private static let configurationAccount = "configuration"
     private static let attemptsAccount = "attempts"
 
-    private func query(account: String) -> [String: Any] {
-        var query: [String: Any] = [String(kSecClass): kSecClassGenericPassword,
-                                    String(kSecAttrService): "AppLock",
-                                    String(kSecAttrAccount): account]
-        #if os(macOS)
-        query[String(kSecUseDataProtectionKeychain)] = true
-        #endif
-        return query
+    /// In the group shared with the AutoFill extension, which locks with it too.
+    private func item(_ account: String) -> KeychainItem {
+        KeychainItem(service: KeychainService.appLock, account: account, group: .shared)
     }
 
     func load() throws -> AppLockConfiguration? {
@@ -200,46 +227,16 @@ nonisolated struct AppLockKeychain: AppLockStorage {
     }
 
     private func read(account: String) throws -> Data? {
-        var query = query(account: account)
-        query[String(kSecReturnData)] = true
-        query[String(kSecMatchLimit)] = kSecMatchLimitOne
-        var result: AnyObject?
-        let status = SecItemCopyMatching(query as CFDictionary, &result)
-        switch status {
-        case errSecSuccess:
-            guard let data = result as? Data else { throw SecureStoreError.dataCastError }
-            return data
-        case errSecItemNotFound:
-            return nil
-        case errSecInteractionNotAllowed:
+        do {
+            return try item(account).data()
+        } catch .unavailable {
             throw AppLockUnavailableError()
-        default:
-            throw Self.error(status)
         }
     }
 
     /// Updates the item in place, so a change that fails leaves the old lock rather than none.
     private func write(_ data: Data?, account: String) throws {
-        let query = query(account: account)
-        guard let data else {
-            let status = SecItemDelete(query as CFDictionary)
-            guard status == errSecSuccess || status == errSecItemNotFound else { throw Self.error(status) }
-            return
-        }
-        let attributes: [String: Any] = [String(kSecValueData): data,
-                                         String(kSecAttrAccessible): kSecAttrAccessibleWhenUnlockedThisDeviceOnly]
-        var status = SecItemUpdate(query as CFDictionary, attributes as CFDictionary)
-        if status == errSecItemNotFound {
-            // In the group shared with the AutoFill extension, which locks with it too.
-            var item = query.merging(attributes) { _, new in new }
-            SharedKeychain.addAccessGroup(to: &item)
-            status = SecItemAdd(item as CFDictionary, nil)
-        }
-        guard status == errSecSuccess else { throw Self.error(status) }
-    }
-
-    private static func error(_ status: OSStatus) -> Error {
-        SecureStoreError.unhandledError(message: SecCopyErrorMessageString(status, nil) as String? ?? String(status))
+        try item(account).setData(data)
     }
 }
 
@@ -260,8 +257,8 @@ nonisolated struct KeychainAuthentication: @unchecked Sendable {
 /// After 5 wrong codes or passwords, the next attempt has to wait 30 seconds, doubling with each wrong one up to a
 /// day, so a code can't be guessed slowly over months, while the owner can always try again the next day. The wait
 /// follows the system's uptime, which can't be set like the clock, and starts over when the device
-/// restarts. There's no way around a forgotten code or password other than deleting the app: the accounts are on the
-/// YubiKey and in Ente Auth, not only in the app.
+/// restarts. There's no way around a forgotten code or password other than deleting the app, which deletes the
+/// accounts saved to This device; those on a YubiKey or in Ente Auth stay there.
 ///
 /// The keychain keeps the lock when the app is deleted, the app's preferences don't, which is how a lock left by an
 /// earlier installation shows. Preferences can be edited though, so they alone don't remove a lock. While the files the
@@ -269,7 +266,8 @@ nonisolated struct KeychainAuthentication: @unchecked Sendable {
 /// the device owner confirms it with Face ID, Touch ID or the device passcode, and the keychain items that would open
 /// those files, or reach the accounts in Ente Auth, are deleted with it: files kept aside and put back can't be read.
 @MainActor @Observable final class AppLock {
-    static let shared = Bundle.main.bundleURL.pathExtension == "appex"
+    static let shared =
+        Bundle.main.bundleURL.pathExtension == "appex"
         // The AutoFill extension can't tell which installation of the app saved the lock, the app forgets an earlier
         // one's when it starts.
         ? AppLock(defaults: AppGroup.defaults, keepsSavedLock: true)
@@ -313,14 +311,18 @@ nonisolated struct KeychainAuthentication: @unchecked Sendable {
     var method: AppLockMethod { configuration?.method ?? .off }
 
     /// With `keepsSavedLock`, a lock in the keychain is used even if this installation didn't save it.
-    init(storage: AppLockStorage = AppLockKeychain(),
-         defaults: UserDefaults = .standard,
-         keepsSavedLock: Bool = false,
-         now: @escaping () -> Date = Date.init,
-         uptime: @escaping () -> TimeInterval = AppLock.deviceUptime,
-         deviceOwnerIsAvailable: @escaping () -> Bool = { AppLock.canUseDeviceOwner },
-         authenticateDeviceOwner: @escaping @MainActor (String) async -> KeychainAuthentication? = { await AppLock.evaluateDeviceOwner(reason: $0) },
-         protectedData: AppLockProtectedData = .app) {
+    init(
+        storage: AppLockStorage = AppLockKeychain(),
+        defaults: UserDefaults = .standard,
+        keepsSavedLock: Bool = false,
+        now: @escaping () -> Date = Date.init,
+        uptime: @escaping () -> TimeInterval = AppLock.deviceUptime,
+        deviceOwnerIsAvailable: @escaping () -> Bool = { AppLock.canUseDeviceOwner },
+        authenticateDeviceOwner: @escaping @MainActor (String) async -> KeychainAuthentication? = {
+            await AppLock.evaluateDeviceOwner(reason: $0)
+        },
+        protectedData: AppLockProtectedData = .app
+    ) {
         self.storage = storage
         self.protectedData = protectedData
         self.defaults = defaults
@@ -437,7 +439,8 @@ nonisolated struct KeychainAuthentication: @unchecked Sendable {
     func unlockWithDeviceOwner() async {
         guard isLocked, method == .device, !isAuthenticating else { return }
         isAuthenticating = true
-        let authentication = await authenticateDeviceOwner(String(localized: "Unlock Oriel OTP", comment: "Face ID reason when unlocking the app"))
+        let authentication = await authenticateDeviceOwner(
+            String(localized: "Unlock Oriel OTP", comment: "Face ID reason when unlocking the app"))
         isAuthenticating = false
         guard let authentication else { return }
         if isUnconfirmedLock { forgetSavedLock() }
@@ -475,7 +478,14 @@ nonisolated struct KeychainAuthentication: @unchecked Sendable {
 
     /// Asks for Face ID, Touch ID or the device passcode before the lock is changed from or to the device method.
     func verifyDeviceOwner() async -> Bool {
-        await authenticateDeviceOwner(String(localized: "Change how Oriel OTP is locked", comment: "Face ID reason when changing the app lock")) != nil
+        await authenticateDeviceOwner(
+            String(localized: "Change how Oriel OTP is locked", comment: "Face ID reason when changing the app lock")) != nil
+    }
+
+    /// Asks for Face ID, Touch ID or the device passcode before an account's QR code, which holds its secret, is shown.
+    func verifyDeviceOwnerForQRCode() async -> Bool {
+        await authenticateDeviceOwner(
+            String(localized: "Show the account's QR code", comment: "Face ID reason when showing an account's QR code")) != nil
     }
 
     /// Asks for Face ID, Touch ID or the device passcode before the secrets of the accounts on this device are
@@ -555,9 +565,9 @@ nonisolated struct KeychainAuthentication: @unchecked Sendable {
         case .opticID: return "Optic ID"
         default:
             #if os(macOS)
-            return String(localized: "Mac password", comment: "App lock method on a Mac without Touch ID")
+                return String(localized: "Mac password", comment: "App lock method on a Mac without Touch ID")
             #else
-            return String(localized: "Device passcode", comment: "App lock method on a device without Face ID or Touch ID")
+                return String(localized: "Device passcode", comment: "App lock method on a device without Face ID or Touch ID")
             #endif
         }
     }

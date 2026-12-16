@@ -151,30 +151,35 @@ struct FavoritesStorageTests {
 }
 
 /// A keychain that can't be read, like while the device is locked.
-private struct UnavailableVaultKey: EnteVaultKeychain {
-    func existingKey() throws -> SymmetricKey? { throw EnteVaultError.unavailable }
-    func createKey() throws -> SymmetricKey { throw EnteVaultError.unavailable }
+private struct UnavailableVaultKey: EncryptedFileKey {
+    func existingKey() throws -> SymmetricKey? { throw EncryptedFileError.unavailable }
+    func createKey() throws -> SymmetricKey { throw EncryptedFileError.unavailable }
     func removeKey() {}
 }
 
 struct PasswordPreferencesTests {
 
-    private let preferences = PasswordPreferences()
+    // Preferences of their own, removed after each test, so nothing is left in the app's.
+    private let suiteName = "PasswordPreferencesTests-\(UUID().uuidString)"
+    private let defaults: UserDefaults
+    private let preferences: PasswordPreferences
     // The UserDefaults key is spelled out so renaming it, which would lose saved preferences, fails the tests.
-    // A device id of its own, so the tests don't touch the preferences of a real YubiKey.
-    private let deviceId = "test-\(UUID().uuidString)"
+    private let deviceId = "test-device"
+
+    init() {
+        defaults = UserDefaults(suiteName: suiteName)!
+        preferences = PasswordPreferences(defaults: defaults)
+    }
 
     private func cleanUp(_ ids: String...) {
-        for id in ids {
-            UserDefaults.standard.removeObject(forKey: "PasswordSaveType" + id)
-        }
+        defaults.removePersistentDomain(forName: suiteName)
     }
 
     @Test(arguments: [
         (PasswordSaveType.none, false, false),
         (.never, false, false),
         (.save, true, false),
-        (.lock, false, true),
+        (.lock, false, true)
     ])
     func saveTypeSelectsHowPasswordIsUsed(saveType: PasswordSaveType, usesSavedPassword: Bool, usesScreenLock: Bool) {
         defer { cleanUp(deviceId) }
@@ -184,6 +189,7 @@ struct PasswordPreferencesTests {
     }
 
     @Test func unknownDeviceUsesNoSavedPassword() {
+        defer { cleanUp() }
         #expect(!preferences.useSavedPassword(keyIdentifier: deviceId))
         #expect(!preferences.useScreenLock(keyIdentifier: deviceId))
     }
@@ -201,6 +207,6 @@ struct PasswordPreferencesTests {
         preferences.setPasswordPreference(saveType: .lock, keyIdentifier: deviceId)
         preferences.migrate(fromKeyIdentifier: deviceId, toKeyIdentifier: newDeviceId)
         #expect(preferences.useScreenLock(keyIdentifier: newDeviceId))
-        #expect(UserDefaults.standard.object(forKey: "PasswordSaveType" + deviceId) == nil)
+        #expect(defaults.object(forKey: "PasswordSaveType" + deviceId) == nil)
     }
 }

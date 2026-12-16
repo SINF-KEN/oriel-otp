@@ -26,7 +26,7 @@ struct ApplicationSettingsViewModel {
             SettingsConfig.isBypassTouchEnabled = newValue
         }
     }
-    
+
     var isNFCOnAppLaunchEnabled: Bool {
         get {
             return SettingsConfig.isNFCOnAppLaunchEnabled
@@ -35,22 +35,5 @@ struct ApplicationSettingsViewModel {
             SettingsConfig.isNFCOnAppLaunchEnabled = newValue
         }
     }
-    
-    var isNFCOnOTPLaunchEnabled: Bool {
-        get {
-            return SettingsConfig.isNFCOnOTPLaunchEnabled
-        }
-        set {
-            SettingsConfig.isNFCOnOTPLaunchEnabled = newValue
-        }
-    }
-    
-    var isCopyOTPEnabled: Bool {
-        get {
-            return SettingsConfig.isCopyOTPEnabled
-        }
-        set {
-            SettingsConfig.isCopyOTPEnabled = newValue
-        }
-    }
+
 }

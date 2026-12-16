@@ -29,6 +29,13 @@ nonisolated protocol DeviceAccountStorage: Sendable {
     func save(_ items: [DeviceAccountItem]) throws
     /// Moves a file that couldn't be read out of the way, so saving doesn't write over it.
     func setAside() throws
+    /// Hands over the accounts of each file set aside earlier that can be read now, and deletes the file unless
+    /// `keep` throws.
+    func recoverSetAside(_ keep: ([DeviceAccountItem]) throws -> Void)
+}
+
+nonisolated extension DeviceAccountStorage {
+    func recoverSetAside(_ keep: ([DeviceAccountItem]) throws -> Void) {}
 }
 
 /// Keeps the accounts in an encrypted file with a key of its own, apart from the Ente vault, which is replaced when
@@ -41,20 +48,15 @@ nonisolated struct DeviceAccountFile: DeviceAccountStorage {
         URL.applicationSupportDirectory.appending(components: "DeviceAccounts", "Accounts")
     }
 
-    init(url: URL = defaultURL, keychain: EnteVaultKeychain = EnteVaultKeychainKey(service: "DeviceAccounts")) {
+    init(url: URL = defaultURL, keychain: EncryptedFileKey = KeychainFileKey(service: KeychainService.deviceAccounts)) {
         file = EncryptedFile(url: url, keychain: keychain)
     }
 
     func load() throws -> [DeviceAccountItem]? { try file.load() }
     func save(_ items: [DeviceAccountItem]) throws { try file.save(items) }
 
-    /// Keeps the file next to the new one with the same key, so a version of the app that can read it, e.g. the one
-    /// that wrote it before a downgrade, still can.
-    func setAside() throws {
-        guard FileManager.default.fileExists(atPath: file.url.path) else { return }
-        let stamp = Int(Date().timeIntervalSince1970)
-        try FileManager.default.moveItem(at: file.url, to: file.url.deletingLastPathComponent().appending(path: "Unreadable-\(stamp)"))
-    }
+    func setAside() throws { try file.setAside() }
+    func recoverSetAside(_ keep: ([DeviceAccountItem]) throws -> Void) { file.recoverSetAside(keep) }
 }
 
 enum DeviceAccountsError: Error, LocalizedError {
@@ -62,7 +64,9 @@ enum DeviceAccountsError: Error, LocalizedError {
     case unavailable
 
     var errorDescription: String? {
-        String(localized: "The accounts on this device can't be read right now. Unlock the device and try again.", comment: "Error when changing an account on this device")
+        String(
+            localized: "The accounts on this device can't be read right now. Unlock the device and try again.",
+            comment: "Error when changing an account on this device")
     }
 }
 
@@ -93,8 +97,9 @@ enum DeviceAccountsError: Error, LocalizedError {
     @ObservationIgnored var onChange: (() -> Void)?
 
     @ObservationIgnored private let storage: DeviceAccountStorage
-    /// The file couldn't be read yet, e.g. because the app was launched in the background on a locked device.
-    @ObservationIgnored private var isLocked = false
+    /// The file couldn't be read yet, e.g. because the app was launched in the background on a locked device. There
+    /// are no accounts until it can, which doesn't mean there are none.
+    @ObservationIgnored private(set) var isLocked = false
     /// The file can't be read at all, e.g. it was written by a later version of the app. It is set aside before the
     /// first save rather than written over.
     @ObservationIgnored private var isUnreadable = false
@@ -108,13 +113,23 @@ enum DeviceAccountsError: Error, LocalizedError {
         do {
             items = try storage.load() ?? []
             isLocked = false
-        } catch EnteVaultError.unreadable {
+        } catch EncryptedFileError.unreadable {
             // Its key is gone or it is damaged, which reading it again won't change.
             items = []
             isLocked = false
             isUnreadable = true
         } catch {
             isLocked = true
+        }
+        recoverSetAside()
+    }
+
+    /// Brings back the accounts of files that were set aside because they couldn't be read, once they can, e.g.
+    /// after the app that wrote them is installed again.
+    private func recoverSetAside() {
+        guard !isLocked else { return }
+        storage.recoverSetAside { items in
+            try keep(rawData: items.map(\.rawData))
         }
     }
 
@@ -134,10 +149,19 @@ enum DeviceAccountsError: Error, LocalizedError {
         }
     }
 
+    /// The accounts as they're parsed off the main actor, for AutoFill: a copy of what's stored now.
+    var storedItems: [DeviceAccountItem] { items }
+
+    /// The accounts of `items` in the form AutoFill and the Apple Watch take, without data that can't be read.
+    nonisolated static func codes(of items: [DeviceAccountItem]) -> [EnteCode] {
+        items.compactMap { EnteCodeParser.parse(id: $0.id, rawData: $0.rawData) }
+    }
+
     /// Adds an account, unless there is one with the same name.
     func add(_ template: YubiKitOATHSession.CredentialTemplate) throws -> AddResult {
-        let credentialId = OATHCredentialId.key(accountName: template.name, issuer: template.issuer,
-                                                period: UInt(template.type.period ?? 0), isTOTP: template.type.period != nil)
+        let credentialId = OATHCredentialId.key(
+            accountName: template.name, issuer: template.issuer,
+            period: UInt(template.type.period ?? 0), isTOTP: template.type.period != nil)
         let isPresent = items.contains { EnteCodeParser.parse(id: $0.id, rawData: $0.rawData)?.credentialId == credentialId }
         guard !isPresent else { return .alreadyPresent }
         let rawData = String(decoding: try EnteCodeExporter.rawData(for: template), as: UTF8.self)
@@ -152,10 +176,9 @@ enum DeviceAccountsError: Error, LocalizedError {
         try edit(id) { $0.rename(issuer: issuer, accountName: accountName) }
     }
 
-    /// A pin that can't be saved is simply gone at the next launch, so it isn't reported.
-    func setPinned(_ id: String, _ isPinned: Bool) {
+    func setPinned(_ id: String, _ isPinned: Bool) throws {
         guard let code = code(of: id), code.isPinned != isPinned else { return }
-        try? edit(id) { $0.isPinned = isPinned }
+        try edit(id) { $0.isPinned = isPinned }
     }
 
     /// In the format Ente Auth keeps them, so they go along when the account moves there.
@@ -175,7 +198,8 @@ enum DeviceAccountsError: Error, LocalizedError {
             for rawData in rawData {
                 let code = EnteCloudCode(rawData: rawData)
                 let isPresent = items.contains { item in
-                    item.rawData == rawData || code.map { code in EnteCloudCode(rawData: item.rawData)?.isSameAccount(as: code) == true } == true
+                    item.rawData == rawData
+                        || code.map { code in EnteCloudCode(rawData: item.rawData)?.isSameAccount(as: code) == true } == true
                 }
                 if !isPresent {
                     items.append(DeviceAccountItem(id: UUID().uuidString.lowercased(), rawData: rawData))
@@ -247,7 +271,9 @@ enum DeviceAccountsError: Error, LocalizedError {
     }
 
     private func edit(_ id: String, _ change: (inout EnteEntryEditor) -> Void) throws {
-        guard let index = items.firstIndex(where: { $0.id == id }), var editor = EnteEntryEditor(rawData: items[index].rawData) else { return }
+        guard let index = items.firstIndex(where: { $0.id == id }), var editor = EnteEntryEditor(rawData: items[index].rawData) else {
+            return
+        }
         change(&editor)
         guard let rawData = editor.rawData, rawData != items[index].rawData else { return }
         try update { $0[index].rawData = rawData }

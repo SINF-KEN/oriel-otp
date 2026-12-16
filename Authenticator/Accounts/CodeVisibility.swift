@@ -27,6 +27,7 @@ import SwiftUI
     static let revealDuration = Duration.seconds(10)
 
     @ObservationIgnored private let defaults: UserDefaults
+    @ObservationIgnored private let protection: ProtectedAccounts
 
     var hidesCodes: Bool {
         didSet {
@@ -40,18 +41,20 @@ import SwiftUI
     private(set) var revealed: Set<String> = []
     @ObservationIgnored private var hideTasks: [String: Task<Void, Never>] = [:]
 
-    init(defaults: UserDefaults = .standard) {
+    init(defaults: UserDefaults = .standard, protection: ProtectedAccounts = .shared) {
         self.defaults = defaults
+        self.protection = protection
         hidesCodes = defaults.bool(forKey: Self.hidesCodesKey)
     }
 
+    /// A protected account's code only shows for a few seconds after Face ID or Touch ID, see `ProtectedAccounts`.
     func isShown(_ accountID: String) -> Bool {
-        !hidesCodes || revealed.contains(accountID)
+        revealed.contains(accountID) || (!hidesCodes && !protection.isProtected(accountID))
     }
 
-    /// Shows the code for a few seconds, if codes are hidden.
+    /// Shows the code for a few seconds, if codes are hidden or the account is protected.
     func reveal(_ accountID: String) {
-        guard hidesCodes else { return }
+        guard hidesCodes || protection.isProtected(accountID) else { return }
         revealed.insert(accountID)
         hideTasks[accountID]?.cancel()
         hideTasks[accountID] = Task { [weak self] in
@@ -88,6 +91,11 @@ extension Account {
         CodeVisibility.shared.isShown(accountId)
     }
 
+    /// The next code, while the current one is about to change, unless codes are hidden. See `formattedNextCode`.
+    @MainActor var displayedNextCode: String? {
+        isCodeShown ? formattedNextCode : nil
+    }
+
     /// The code as the list and the details show it: the code, dots while codes are hidden, or nil while there's none.
     @MainActor var displayedCode: String? {
         guard let formattedCode else { return nil }
@@ -113,7 +121,11 @@ struct PrivacySection: View {
         } header: {
             Text(String(localized: "Privacy", comment: "Settings section"))
         } footer: {
-            Text(String(localized: "Hidden codes show as dots until you tap one, which also copies it. In Spotlight, the names of your Ente Auth accounts and the accounts on this device can be searched for; their codes and secrets are never added.", comment: "Privacy settings footer"))
+            Text(
+                String(
+                    localized:
+                        "Hidden codes show as dots until you tap one, which also copies it. In Spotlight, the names of your Ente Auth accounts and the accounts on this device can be searched for; their codes and secrets are never added.",
+                    comment: "Privacy settings footer"))
         }
     }
 }

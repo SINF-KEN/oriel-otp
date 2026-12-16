@@ -10,11 +10,12 @@ search, pin, rename, delete, sync with Ente Auth, the YubiKey settings, and the 
 ## VoiceOver
 
 - An account row is one element: issuer, account name and the code read digit by digit ("1 2 3, 4 5 6"), with the
-  seconds left and, when Ente Auth accounts are listed, where it's stored as its value. Its actions are the swipe
-  actions plus Copy and Move to YubiKey and Rename; on the Mac also Copy, Pin and Delete.
-- The code in a row is a button that copies it, but the row is one element, so VoiceOver copies with the row's Copy
-  action instead. On iOS the row's hint says so ("Swipe up or down to copy the code"). After copying, the toast is
-  announced, and the row shows a checkmark for a moment.
+  seconds left and, when Ente Auth accounts are listed, where it's stored as its value. Its actions are, in order,
+  Copy, Pin, Move to YubiKey, Rename, Tags and Delete, on iOS and the Mac. With VoiceOver on, iOS leaves out the swipe
+  actions and gives the row these instead, so Copy is always the first action.
+- The code in a row is a button that copies it, but with VoiceOver the row is one element, so VoiceOver copies with
+  the row's Copy action instead. On iOS the row's hint says so ("Swipe up or down to copy the code"). After copying,
+  the toast is announced, and the row shows a checkmark for a moment.
 - Toasts (copied, synced, touch the YubiKey) are announced. So are a wrong app lock code and a scanned QR code.
 - On the Mac, rows in the main window's single column are buttons too, with an action that opens the account, and the
   list takes the keyboard focus at launch and after going back.
@@ -27,8 +28,10 @@ Icon buttons answer to their title and to shorter names, e.g. "Tap Plus" or "Tap
 for Scan NFC YubiKey. A row answers to its issuer ("Tap GitHub"). Text fields are named after their row, not their
 placeholder.
 
-The code in a row isn't an element of its own, so "Show numbers" doesn't number it. To copy by voice, "Long press
-GitHub" opens the row's menu, then "Tap Copy"; or "Tap GitHub" opens the account, then "Tap Copy".
+On iOS without VoiceOver, the code in a row is a button of its own, named "Copy code for GitHub", so "Copy GitHub" or
+"Copy code GitHub" copies it without opening the account, and "Show numbers" and "Show grid" reach it. Switch Control
+and Full Keyboard Access move to it as well. "Tap GitHub" still opens the account. On the Mac a row is a button that
+can't hold another, so it stays one element; the row's Copy button appears when the pointer is over it.
 
 ## Larger Text
 
@@ -148,11 +151,17 @@ where there are many of a kind:
 
 | Screen | Identifiers |
 | --- | --- |
-| Account list | `accounts.add-account`, `accounts.scan-nfc`, `accounts.refresh` (Mac), `accounts.sync-from-ente` (the button in the empty list) |
-| A row | `account-row.<account id>`: the YubiKey's credential id, e.g. `account-row.GitHub:alice@example.com` or `account-row.60/Bank:alice`, or `ente/<item id>` for Ente Auth |
-| Account details | `account-details.code`, `account-details.copy`, `account-details.calculate`, `account-details.pin`, `account-details.rename`, `account-details.delete` |
+| Account list | `accounts.add-account`, `accounts.empty-add-account`, `accounts.scan-nfc`, `accounts.refresh` (Mac), `accounts.sync-from-ente` (the button in the empty list), `accounts.search`, `accounts.tag-filter`, `accounts.clock-warning`, `accounts.about`, `accounts.configuration` |
+| A row | `account-row.<account id>`: the YubiKey's credential id, e.g. `account-row.GitHub:alice@example.com` or `account-row.60/Bank:alice`, or `ente/<item id>` for Ente Auth; its code, on iOS without VoiceOver: `account-row.<account id>.copy` |
+| QR code | `account-qr-code.image`, `account-qr-code.done` |
+| Account details | `account-details.code`, `account-details.next-code`, `account-details.copy`, `account-details.qr-code`, `account-details.calculate`, `account-details.pin`, `account-details.rename`, `account-details.delete`, `account-details.tags`, `account-details.tag-list`, `account-details.autofill-websites`, `account-details.toolbar-autofill-websites` |
+| Tags | `tags.new-tag` |
 | Add account | `add-account.issuer`, `add-account.account-name`, `add-account.secret`, `add-account.save`, `add-account.enter-manually` |
-| Ente sync | `ente.email`, `ente.password`, `ente.sign-in`, `ente.server`, `ente.stay-signed-in`, `ente.add` |
+| Ente sync | `ente.email`, `ente.password`, `ente.sign-in`, `ente.server`, `ente.server-choice`, `ente.stay-signed-in`, `ente.add`, `ente.create-account`, `ente.migrate`, `ente.delete-account` |
+| Ente sign up | `ente.sign-up.email`, `ente.sign-up.continue`, `ente.sign-up.code`, `ente.sign-up.verify`, `ente.sign-up.password`, `ente.sign-up.confirm`, `ente.sign-up.create`, `ente.sign-up.recovery-key`, `ente.sign-up.saved`, `ente.sign-up.done` |
+| Moving to another server | `ente.migrate.email`, `ente.migrate.password`, `ente.migrate.sign-in`, `ente.migrate.continue`, `ente.migrate.confirm`, `ente.migrate.move`, `ente.migrate.done` |
+| Deleting the Ente account | `ente.delete-account.email`, `ente.delete-account.password`, `ente.delete-account.code`, `ente.delete-account.confirm`, `ente.delete-account.delete`, `ente.delete-account.done` |
+| Settings | `configuration.oath-storage`, `settings.hide-codes`, `settings.spotlight` |
 | App lock | `app-lock.unlock`, `app-lock.key.<digit>`, `app-lock.delete`, `app-lock.password` |
 | About | `about.commit` (release builds only), `about.tutorial`, `about.version-history`, `about.app-icon`, `tutorial.next`, `tutorial.back` |
 
@@ -160,8 +169,9 @@ The search field is the system's (`app.searchFields.firstMatch`), and the accoun
 button (`OverflowBarButtonItem`, `TopOverflowBarButtonItem` from iOS 27.2). Its items (Sync from Ente Auth, Configuration, About) don't keep identifiers on iOS,
 so they're found by their title. Name new identifiers the same way and add them here.
 
-App Intents cover the tasks that make sense from outside the app: Scan NFC YubiKey and Add Account on iOS (Siri,
-Shortcuts, Spotlight, Apple Intelligence), Add Account and Copy Code on the Mac, with a parameter for the account.
+App Intents cover the tasks that make sense from outside the app (Siri, Shortcuts, Spotlight, Apple Intelligence):
+Copy Code and Open Account on iOS and the Mac (`Accounts/AccountIntents.swift`), with a parameter for the account, for
+Ente Auth accounts and those on this device; Scan NFC YubiKey on iOS; and Add Account on both.
 
 ## Testing
 
@@ -194,7 +204,11 @@ screenshot, and it only passes if the lightest and darkest pixels have the contr
 
 `AuthenticatorUITests/TapToCopyTests.swift` taps the code in a row, beside the name and below it at a larger text size,
 and checks that it's copied without opening the account; also 24 points above the code, for the 44 point target. Tapping
-the name opens the account without copying.
+the name opens the account without copying. Without VoiceOver the code is a button of its own, named after the account
+for Voice Control, which copies without opening the account.
+
+`AuthenticatorUITests/NoYubiKeyTests.swift` unplugs the simulated YubiKey, adds an account to this device, opens it
+and deletes it again, and checks that the expiring codes don't ask for a YubiKey. It runs with the tap to copy tests.
 
 To check by hand, use Accessibility Inspector (Xcode > Open Developer Tool) and the Simulator's Environment Overrides
 (text size, appearance, increase contrast, reduce motion, differentiate without color). For right to left, set the

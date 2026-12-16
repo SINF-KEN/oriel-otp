@@ -19,7 +19,7 @@ import Foundation
 import CryptoTokenKit
 
 struct TokenCertificateStorage {
-    
+
     enum TokenCertificateStorageError: Error {
         case failedCreatingTokenKeychainCertificate
         case failedCreatingTokenKeychainKey
@@ -28,7 +28,7 @@ struct TokenCertificateStorage {
 
     // There is one driver configuration for each token extension the app ships, keyed by the
     // com.apple.ctk.class-id in the extension's Info.plist. The app only ships TokenExtension.
-    private static let driverClassID = "io.github.sinf-ken.OrielOTP.TokenExtension"
+    private static let driverClassID = AppIdentifier.tokenExtension
 
     private static var driverConfiguration: TKTokenDriver.Configuration? {
         let configurations = TKTokenDriver.Configuration.driverConfigurations
@@ -38,7 +38,7 @@ struct TokenCertificateStorage {
     func storeTokenCertificate(certificate: SecCertificate) -> Error? {
 
         let label = certificate.tokenObjectId()
-        
+
         // Create token keychain certificate using the certificate and derived label
         guard let tokenKeychainCertificate = TKTokenKeychainCertificate(certificate: certificate, objectID: label) else {
             return TokenCertificateStorageError.failedCreatingTokenKeychainCertificate
@@ -51,7 +51,8 @@ struct TokenCertificateStorage {
         tokenKeychainKey.canSign = true
         tokenKeychainKey.isSuitableForLogin = true
         tokenKeychainKey.canDecrypt = true
-        tokenKeychainKey.canPerformKeyExchange = true
+        // The extension refuses key exchange (`TokenSessionPolicy`), so the key doesn't offer it.
+        tokenKeychainKey.canPerformKeyExchange = false
 
         guard let tokenDriverConfiguration = Self.driverConfiguration else {
             return TokenCertificateStorageError.missingDriverConfigurartion
@@ -60,14 +61,14 @@ struct TokenCertificateStorage {
         tokenConfiguration.keychainItems.append(contentsOf: [tokenKeychainCertificate, tokenKeychainKey])
         return nil
     }
-    
+
     func getTokenCertificate(withObjectId objectId: String) -> SecCertificate? {
         let certificates = listTokenCertificates()
         return certificates.first { certificate in
             return certificate.tokenObjectId() == objectId
         }
     }
-    
+
     func listTokenCertificates() -> [SecCertificate] {
         guard let tokenDriverConfiguration = Self.driverConfiguration else { return [SecCertificate]() }
         let certificates = tokenDriverConfiguration.tokenConfigurations
@@ -82,7 +83,7 @@ struct TokenCertificateStorage {
 
     func removeTokenCertificate(certificate: SecCertificate) -> Bool {
         guard let tokenDriverConfiguration = Self.driverConfiguration else { return false }
-        tokenDriverConfiguration.removeTokenConfiguration(for: certificate.tokenObjectId() )
+        tokenDriverConfiguration.removeTokenConfiguration(for: certificate.tokenObjectId())
         return true
     }
 }

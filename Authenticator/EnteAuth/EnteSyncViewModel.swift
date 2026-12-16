@@ -27,7 +27,7 @@ import YubiKit
         case accounts
     }
 
-    static let serverKey = "EnteAuth.ServerURL"
+    static let serverKey = DefaultsKey.enteServer
 
     var phase: Phase
     var email = ""
@@ -57,24 +57,25 @@ import YubiKit
     @ObservationIgnored private(set) var flow: EnteLoginFlow?
     @ObservationIgnored private var api: EnteAPIClient?
     @ObservationIgnored private var token: String?
-    /// Whether the session is saved in the keychain, needed to show the accounts on Apple Watch.
+    /// Whether the session is saved in the keychain, so the accounts are kept on this device and synced.
     private(set) var isSessionSaved = false
     @ObservationIgnored private let store: EnteSessionStore
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private let session: URLSession
     @ObservationIgnored private var task: Task<Void, Never>?
-    @ObservationIgnored let watch: WatchAccountSync
     /// Keeps the accounts of a saved session on the device and syncs them.
     @ObservationIgnored private let cloud: EnteCloud
 
-    init(existingCredentialIds: Set<String>, capacity: Int? = nil, store: EnteSessionStore = EnteSessionStore(), defaults: UserDefaults = .standard,
-         session: URLSession = .ente, watch: WatchAccountSync = .shared, cloud: EnteCloud = .shared) {
+    init(
+        existingCredentialIds: Set<String>, capacity: Int? = nil, store: EnteSessionStore = EnteSessionStore(),
+        defaults: UserDefaults = .standard,
+        session: URLSession = .ente, cloud: EnteCloud = .shared
+    ) {
         self.existingCredentialIds = existingCredentialIds
         self.capacity = capacity
         self.store = store
         self.defaults = defaults
         self.session = session
-        self.watch = watch
         self.cloud = cloud
         let savedServer = defaults.string(forKey: Self.serverKey) ?? ""
         self.server = savedServer
@@ -181,10 +182,11 @@ import YubiKit
             // Signing in to another account, or without staying signed in, replaces the copy of the accounts on this
             // device, whose changes would be lost.
             if self.cloud.hasPendingChanges,
-               !(self.staySignedIn && self.canSaveSession && self.cloud.vault?.belongs(email: email, server: server) == true) {
+                !(self.staySignedIn && self.canSaveSession && self.cloud.vault?.belongs(email: email, server: server) == true)
+            {
                 throw EnteSyncError.unsyncedChanges
             }
-            if let flow = self.flow, flow.needsPassword, flow.email == email, flow.api.server == server {
+            if let flow = self.flow, flow.needsPassword, flow.email == email, EnteAPIClient.isSameServer(flow.api.server, server) {
                 try await self.handle { try await flow.submitPassword(password) }
                 return
             }
@@ -267,13 +269,21 @@ import YubiKit
             // used Ente Auth gets its key now, while the master key is there, so it stays signed in too.
             let authenticatorKey: Data?
             do {
-                authenticatorKey = saveSession
+                authenticatorKey =
+                    saveSession
                     ? try await EnteAuthenticatorSync.authenticatorKeyCreatingIfNeeded(api: api, keys: keys)
                     : try await EnteAuthenticatorSync.authenticatorKey(api: api, keys: keys)
                 try Task.checkCancellation()
             } catch _ where Task.isCancelled {
                 abandonSignIn()
                 throw CancellationError()
+            }
+            // Checked when signing in started, but the email code or the passkey can take minutes, and an account
+            // added meanwhile would be lost with the copy of the accounts that is replaced below.
+            if cloud.hasPendingChanges, !(saveSession && cloud.vault?.belongs(email: flow.email, server: api.server) == true) {
+                abandonSignIn()
+                phase = .signIn
+                throw EnteSyncError.unsyncedChanges
             }
             signedInEmail = flow.email
             if saveSession, let authenticatorKey {
@@ -296,30 +306,8 @@ import YubiKit
         loadSavedSession()
     }
 
-    /// Turns showing the accounts on Apple Watch on or off. Turning it on sends the accounts right away, reading
-    /// them with the saved session first if they haven't been loaded.
-    func setShowsAccountsOnWatch(_ isOn: Bool) {
-        guard isOn else {
-            watch.disable()
-            return
-        }
-        watch.enable()
-        if phase == .accounts {
-            watch.send(codes)
-        } else {
-            loadSavedSession(onFailure: { self.watch.disable() })
-        }
-    }
-
-    private func loadSavedSession(onFailure: @escaping () -> Void = {}) {
-        run {
-            do {
-                try await self.loadSavedCodes()
-            } catch {
-                onFailure()
-                throw error
-            }
-        }
+    private func loadSavedSession() {
+        run { try await self.loadSavedCodes() }
     }
 
     private func loadSavedCodes() async throws {
@@ -336,7 +324,8 @@ import YubiKit
             // The session was revoked, e.g. from another device, or Face ID or Touch ID changed. The account is kept
             // and the password asked for again.
             store.forgetSession()
-            watch.disable()
+            // The watch keeps the accounts on this device.
+            cloud.updateWatch()
             token = nil
             isSessionSaved = false
             signedInEmail = nil
@@ -360,18 +349,16 @@ import YubiKit
             // The saved session hasn't been unlocked, the store unlocks it to end it on the server. Signing in again
             // waits for the unlock, so the account it saves isn't deleted with this one.
             let store = store
-            let watch = watch
             let cloud = cloud
             isBusy = true
             Task {
-                await store.signOut(watch: watch, cloud: cloud, session: session)
+                await store.signOut(cloud: cloud, session: session)
                 isBusy = false
             }
         } else {
             revokeSession()
             store.remove()
             cloud.remove()
-            watch.disable()
         }
         isSessionSaved = false
         codes = []
@@ -413,14 +400,11 @@ import YubiKit
         }
         selectAll()
         phase = .accounts
-        if isSessionSaved {
-            watch.send(codes)
-        }
     }
 
     /// The server as typed on the sign in screen, empty for Ente's own server.
     private static func serverField(for server: URL) -> String {
-        server == EnteAPIClient.defaultServer ? "" : server.absoluteString
+        EnteAPIClient.isSameServer(server, EnteAPIClient.defaultServer) ? "" : server.absoluteString
     }
 
     private func run(_ operation: @escaping () async throws -> Void) {
@@ -458,9 +442,13 @@ enum EnteSyncError: Error, LocalizedError {
     var errorDescription: String? {
         switch self {
         case .passkeyNotVerified:
-            return String(localized: "The passkey hasn't been verified yet. Verify it in the browser, then try again.", comment: "Ente sign in error")
+            return String(
+                localized: "The passkey hasn't been verified yet. Verify it in the browser, then try again.", comment: "Ente sign in error")
         case .unsyncedChanges:
-            return String(localized: "Some changes made on this device haven't been synced with Ente Auth yet. Sign in to the same account with Stay signed in on to sync them, or sign out in Settings to discard them.", comment: "Ente sign in error when signing in would replace changes that weren't uploaded")
+            return String(
+                localized:
+                    "Some changes made on this device haven't been synced with Ente Auth yet. Sign in to the same account with Stay signed in on to sync them, or sign out in Settings to discard them.",
+                comment: "Ente sign in error when signing in would replace changes that weren't uploaded")
         case .wrapped(let error):
             switch error {
             case let error as EnteLoginError:
@@ -474,7 +462,9 @@ enum EnteSyncError: Error, LocalizedError {
             case is EnteAPIError, is DecodingError:
                 return String(localized: "Ente's server sent an unexpected response.", comment: "Ente sign in error")
             case is EnteSRPError:
-                return String(localized: "The server could not prove it knows your password. Check the server address.", comment: "Ente sign in error")
+                return String(
+                    localized: "The server could not prove it knows your password. Check the server address.", comment: "Ente sign in error"
+                )
             case is EnteCryptoError:
                 return String(localized: "Your keys could not be derived. The device may be low on memory.", comment: "Ente sign in error")
             case let error as URLError:

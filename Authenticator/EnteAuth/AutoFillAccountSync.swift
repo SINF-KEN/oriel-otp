@@ -54,6 +54,8 @@ import Foundation
     @ObservationIgnored private var lastWrite: Task<Void, Never>?
     /// The update under way. Nothing is written until it's done, as `accounts` is about to change.
     @ObservationIgnored private var pendingUpdate: Task<Void, Never>?
+    /// Updates replaced by a later one or by `remove()`, which still finish parsing. `finishWriting()` waits for them.
+    @ObservationIgnored private var replacedUpdates: [Task<Void, Never>] = []
     /// Changes with each update and when signing out, so what an earlier update found is dropped.
     @ObservationIgnored private var generation = 0
 
@@ -63,10 +65,12 @@ import Foundation
 
     /// `updatesSystem` is off in the tests, which mustn't change the device's AutoFill suggestions.
     /// `providerIsEnabled` tells whether AutoFill from Oriel OTP is on.
-    init(storage: AutoFillStorage = AutoFillFile(), websitesURL: URL = defaultWebsitesURL,
-         websitesKeychain: EnteVaultKeychain = EnteVaultKeychainKey(service: "AutoFill.Websites"),
-         defaults: UserDefaults = .standard, updatesSystem: Bool = true,
-         providerIsEnabled: @escaping @Sendable () async -> Bool = { await ASCredentialIdentityStore.shared.state().isEnabled }) {
+    init(
+        storage: AutoFillStorage = AutoFillFile(), websitesURL: URL = defaultWebsitesURL,
+        websitesKeychain: EncryptedFileKey = KeychainFileKey(service: KeychainService.autoFillWebsites),
+        defaults: UserDefaults = .standard, updatesSystem: Bool = true,
+        providerIsEnabled: @escaping @Sendable () async -> Bool = { await ASCredentialIdentityStore.shared.state().isEnabled }
+    ) {
         self.storage = storage
         websitesFile = EncryptedFile(url: websitesURL, keychain: websitesKeychain)
         self.defaults = defaults
@@ -104,7 +108,7 @@ import Foundation
 
     private func finishReadingWebsites(_ result: Result<[String: [String]]?, Error>) {
         guard !hasReadWebsites else { return }
-        if case .failure(let error) = result, case .unavailable? = error as? EnteVaultError { return }
+        if case .failure(let error) = result, case .unavailable? = error as? EncryptedFileError { return }
         hasReadWebsites = true
         if let saved = try? result.get() {
             chosenWebsites = saved
@@ -144,6 +148,7 @@ import Foundation
         generation += 1
         let generation = generation
         let websitesFile = hasReadWebsites ? nil : websitesFile
+        replacePendingUpdate()
         pendingUpdate = Task { [weak self] in
             let (accounts, websites) = await Self.read(codes, websitesFile: websitesFile)
             guard let self, generation == self.generation else { return }
@@ -162,8 +167,10 @@ import Foundation
         }
     }
 
-    @concurrent nonisolated private static func read(_ codes: @Sendable () -> [EnteCode], websitesFile: EncryptedFile<[String: [String]]>?) async
-        -> (accounts: [OTPAccount], websites: Result<[String: [String]]?, Error>?) {
+    @concurrent nonisolated private static func read(_ codes: @Sendable () -> [EnteCode], websitesFile: EncryptedFile<[String: [String]]>?)
+        async
+        -> (accounts: [OTPAccount], websites: Result<[String: [String]]?, Error>?)
+    {
         let accounts = WatchAccountSync.accounts(from: codes(), favorites: FavoritesStorage().readFavorites())
         return (accounts, websitesFile.map { file in Result { try file.load() } })
     }
@@ -171,7 +178,7 @@ import Foundation
     /// Deletes the accounts and the websites chosen for them, for when the app signs out of Ente.
     func remove() {
         generation += 1
-        pendingUpdate = nil
+        replacePendingUpdate()
         accounts = []
         hasReadWebsites = true
         if !chosenWebsites.isEmpty {
@@ -204,8 +211,22 @@ import Foundation
         }
     }
 
-    /// Waits for the accounts to be written.
+    private func replacePendingUpdate() {
+        if let pendingUpdate {
+            replacedUpdates.append(pendingUpdate)
+        }
+        pendingUpdate = nil
+    }
+
+    /// Waits for the accounts to be written, and for updates that were replaced to finish parsing.
     func finishWriting() async {
+        while !replacedUpdates.isEmpty {
+            let updates = replacedUpdates
+            replacedUpdates = []
+            for update in updates {
+                await update.value
+            }
+        }
         await pendingUpdate?.value
         await lastWrite?.value
     }

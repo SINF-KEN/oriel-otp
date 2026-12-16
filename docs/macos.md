@@ -1,7 +1,7 @@
 # The Mac version
 
-The Mac version is being built in steps, following the checklist in
-[issue #18](https://github.com/SINF-KEN/oriel-otp/issues/18).
+The Mac version is a native macOS build of the same app, from the same target. It was built following the
+checklist in [issue #18](https://github.com/SINF-KEN/oriel-otp/issues/18).
 
 ## Approach: a native macOS destination
 
@@ -11,7 +11,7 @@ macosx"`), with macOS 15 as the minimum. It's the same SwiftUI app, compiled aga
 The alternatives were Mac Catalyst and running the iPad app on Apple silicon ("Designed for iPad"). The native
 destination was chosen because:
 
-- YubiKit supports macOS natively. It talks to a YubiKey as a USB smart card through CryptoTokenKit, which is
+- YubiKit 1.5.0 supports macOS natively. It talks to a YubiKey as a USB smart card through CryptoTokenKit, which is
   how the Mac itself sees the key. Under Catalyst `os(iOS)` is true, so YubiKit and the app would compile their NFC
   and Lightning code, which can't work on a Mac.
 - The app is already SwiftUI, so most views work on the Mac unchanged. What's left are Mac conventions (menu bar
@@ -67,6 +67,10 @@ Following the [HIG for macOS](https://developer.apple.com/design/human-interface
   and clicking a code copies it.
 - **Density**: smaller row icons and text, and a larger code, sized for the Mac's 13 pt body text.
 - **Toasts** are a small banner at the bottom of the window.
+- **Quick Copy** (`QuickCopy`): with it on in Settings > General, ⌥⌘O opens a search panel over any app, like
+  Spotlight. Typing finds accounts by name, issuer or tag, the arrow keys choose one and Return copies its code. The
+  panel is a non-activating `NSPanel`, so the app in front stays there to paste into. The shortcut is a Carbon hot
+  key, which needs no Accessibility permission; if another app has it, the setting says so.
 - **Touch**: when a code needs a touch and the app isn't in front, e.g. when copying from the menu bar or Shortcuts,
   a notification asks for it (`TouchPrompt`), and is removed once the key was touched.
 
@@ -82,9 +86,10 @@ Following the [HIG for macOS](https://developer.apple.com/design/human-interface
   without the permission. Paste QR Code or Link reads an image or an `otpauth://` link from the pasteboard; a picture
   can be dropped on the sheet; and File > Import From Device takes one with an iPhone or iPad. QR codes are found with
   Core Image. Entering the details by hand still works.
-- **Shortcuts and Spotlight** (`MacIntents.swift`): Copy Code, with the account picked from the plugged-in YubiKey,
-  and Add Account. The Dock menu also has Add Account. Both open `orielotp://add-account`, which brings back the
-  window when it was closed.
+- **Shortcuts and Spotlight**: Copy Code and Open Account (`Accounts/AccountIntents.swift`, shared with iOS), with the
+  account picked from Ente Auth or this device, and Add Account (`Model/QuickActions.swift`, also shared with iOS).
+  The Dock menu also has Add Account. Both open `orielotp://add-account`, which brings back the window when it was
+  closed.
 - **Touch ID** protects a saved YubiKey password and the saved Ente session, as Face ID does on iOS.
 - **Open at login** uses `SMAppService`.
 
@@ -101,7 +106,7 @@ with `[sdk=macosx*]` build settings:
 | `com.apple.security.network.client` | Ente Auth |
 | `com.apple.security.files.user-selected.read-write` | Saving and opening a backup of the accounts on this Mac, and saving the Ente recovery key, with the system's dialogs |
 | `keychain-access-groups` | The data protection keychain, for saved passwords and the Ente session |
-| `com.apple.security.application-groups` | Shares the AutoFill accounts and the app lock's preferences with the AutoFill extension |
+| `com.apple.security.application-groups` | Shares the AutoFill accounts and the websites chosen for them with the AutoFill extension (the app lock is in the shared keychain group, not the app group) |
 | `com.apple.developer.authentication-services.autofill-credential-provider` | The AutoFill extension |
 
 The smart card extension isn't part of the Mac build, so only the AutoFill extension uses the app group there. The NFC

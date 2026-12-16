@@ -56,11 +56,30 @@ nonisolated public struct PasswordQueryable {
     let accessGroup: String?
     /// Who may read a protected item: by default only the currently enrolled Face ID or Touch ID.
     let accessControl: SecAccessControlCreateFlags
+    /// What the Touch ID or password prompt says it is for. Nil for the saved YubiKey password.
+    let reason: String?
+    /// Whether the items get `accessControl` and the access group. Off on the simulator, whose keychain refuses them;
+    /// the tests turn it on to check what a device gets.
+    let appliesAccessControl: Bool
 
-    init(service: String, accessGroup: String? = nil, accessControl: SecAccessControlCreateFlags = .biometryCurrentSet) {
+    static var deviceAppliesAccessControl: Bool {
+        #if targetEnvironment(simulator)
+            false
+        #else
+            true
+        #endif
+    }
+
+    init(
+        service: String, accessGroup: String? = nil, accessControl: SecAccessControlCreateFlags = .biometryCurrentSet,
+        reason: String? = nil,
+        appliesAccessControl: Bool = deviceAppliesAccessControl
+    ) {
         self.service = service
         self.accessGroup = accessGroup
         self.accessControl = accessControl
+        self.reason = reason
+        self.appliesAccessControl = appliesAccessControl
     }
 }
 
@@ -69,43 +88,46 @@ nonisolated extension PasswordQueryable: SecureStoreQueryable {
         var query: [String: Any] = [:]
         query[String(kSecClass)] = kSecClassGenericPassword
         query[String(kSecAttrService)] = service
-#if os(macOS)
-        // The Mac has a second, file-based keychain. Use the same data protection keychain as on iOS, which supports
-        // the access control flags below and doesn't ask for the login password.
-        query[String(kSecUseDataProtectionKeychain)] = true
-#endif
-// Access group if target environment is not simulator
-#if !targetEnvironment(simulator)
+        #if os(macOS)
+            // The Mac has a second, file-based keychain. Use the same data protection keychain as on iOS, which supports
+            // the access control flags below and doesn't ask for the login password.
+            query[String(kSecUseDataProtectionKeychain)] = true
+        #endif
+        guard appliesAccessControl else { return query }
         if let accessGroup = accessGroup {
             query[String(kSecAttrAccessGroup)] = "\(APP_ID)." + accessGroup
         }
 
         if useAuthentication {
             let context = LAContext()
-            // Number of seconds to wait between a device unlock with biometric and another biometric authentication request.
-            // So, if the user opens our app within 10 seconds of unlocking the device, we not prompting the user for FaceID/TouchID again.
-            context.touchIDAuthenticationAllowableReuseDuration = 10
-            context.localizedReason = "Unlock YubiKey."
+            // A protected item is only read after Face ID or Touch ID, as PRIVACY.md says: unlocking the device a
+            // few seconds earlier doesn't count.
+            context.touchIDAuthenticationAllowableReuseDuration = 0
+            context.localizedReason =
+                reason
+                ?? String(
+                    localized: "Use the saved YubiKey password.",
+                    comment: "Face ID or Touch ID prompt for the saved OATH password of a YubiKey")
             query[String(kSecUseAuthenticationContext)] = context
         }
-#endif
         return query
     }
 
     func protection(useAuthentication: Bool) throws -> [String: Any] {
-#if !targetEnvironment(simulator)
-        if useAuthentication {
+        if useAuthentication && appliesAccessControl {
             var error: Unmanaged<CFError>?
-            guard let accessControl = SecAccessControlCreateWithFlags(nil, // use the default allocator
-                                                                      kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly,
-                                                                      accessControl,
-                                                                      &error) else {
+            guard
+                let accessControl = SecAccessControlCreateWithFlags(
+                    nil,  // use the default allocator
+                    kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly,
+                    accessControl,
+                    &error)
+            else {
                 let message = error.map { CFErrorCopyDescription($0.takeRetainedValue()) as String }
                 throw SecureStoreError.unhandledError(message: message ?? "No access control")
             }
             return [String(kSecAttrAccessControl): accessControl]
         }
-#endif
         // Never in backups or on another device, and gone with the app.
         return [String(kSecAttrAccessible): kSecAttrAccessibleWhenUnlockedThisDeviceOnly]
     }

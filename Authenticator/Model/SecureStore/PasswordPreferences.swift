@@ -23,7 +23,7 @@ enum AuthenticationType {
     case faceId
     case passcode
     case none
-    
+
     var title: String {
         switch self {
         case .touchId:
@@ -53,6 +53,13 @@ class PasswordPreferences {
     // Prefix of the UserDefaults keys, kept from when it was defined on UIViewController so saved preferences still load.
     nonisolated static let PasswordUserDefaultsKey = "PasswordSaveType"
 
+    /// The app's preferences, or a suite of their own in tests.
+    private let defaults: UserDefaults
+
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
+    }
+
     /* This method returns what biometric authentiacation type set on user's device.
     canEvaluatePolicy should be called before getting the biometryType.
     */
@@ -60,18 +67,18 @@ class PasswordPreferences {
         let context = LAContext()
         var errorPolicy: NSError?
         var errorBiometricPolicy: NSError?
-        
+
         let hasAuthentication = context.canEvaluatePolicy(.deviceOwnerAuthentication, error: &errorPolicy)
         let hasBiometricAuthentication = context.canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: &errorBiometricPolicy)
-        
+
         if let error = errorPolicy {
             logAuthenticationPolicyError(error, policy: "authentication")
         }
-        
+
         if let error = errorBiometricPolicy {
             logAuthenticationPolicyError(error, policy: "biometric")
         }
-        
+
         if !hasAuthentication {
             return .none
         }
@@ -85,48 +92,49 @@ class PasswordPreferences {
 
     private static func logAuthenticationPolicyError(_ error: NSError, policy: String) {
         if error.domain == LAError.errorDomain,
-           let code = LAError.Code(rawValue: error.code),
-           [.biometryNotAvailable, .biometryNotEnrolled, .passcodeNotSet].contains(code) {
+            let code = LAError.Code(rawValue: error.code),
+            [.biometryNotAvailable, .biometryNotEnrolled, .passcodeNotSet].contains(code)
+        {
             return
         }
 
         Logger.system.error("PasswordPreferences, \(policy) policy error: \(String(describing: error.localizedDescription))")
     }
-    
+
     func migrate(fromKeyIdentifier: String, toKeyIdentifier: String) {
-        if UserDefaults.standard.value(forKey: PasswordPreferences.PasswordUserDefaultsKey + fromKeyIdentifier) != nil {
-            let value = UserDefaults.standard.integer(forKey: PasswordPreferences.PasswordUserDefaultsKey + fromKeyIdentifier)
-            UserDefaults.standard.set(value, forKey: PasswordPreferences.PasswordUserDefaultsKey + toKeyIdentifier)
-            UserDefaults.standard.removeObject(forKey: PasswordPreferences.PasswordUserDefaultsKey + fromKeyIdentifier)
+        if defaults.value(forKey: PasswordPreferences.PasswordUserDefaultsKey + fromKeyIdentifier) != nil {
+            let value = defaults.integer(forKey: PasswordPreferences.PasswordUserDefaultsKey + fromKeyIdentifier)
+            defaults.set(value, forKey: PasswordPreferences.PasswordUserDefaultsKey + toKeyIdentifier)
+            defaults.removeObject(forKey: PasswordPreferences.PasswordUserDefaultsKey + fromKeyIdentifier)
         }
     }
-    
+
     func neverSavePassword(keyIdentifier: String) -> Bool {
-        return UserDefaults.standard.integer(forKey: PasswordPreferences.PasswordUserDefaultsKey + keyIdentifier) == PasswordSaveType.never.rawValue
+        return defaults.integer(forKey: PasswordPreferences.PasswordUserDefaultsKey + keyIdentifier) == PasswordSaveType.never.rawValue
     }
 
     func useSavedPassword(keyIdentifier: String) -> Bool {
-        let savedPreference = UserDefaults.standard.integer(forKey: PasswordPreferences.PasswordUserDefaultsKey + keyIdentifier)
+        let savedPreference = defaults.integer(forKey: PasswordPreferences.PasswordUserDefaultsKey + keyIdentifier)
         return savedPreference == PasswordSaveType.save.rawValue
     }
-    
+
     func useScreenLock(keyIdentifier: String) -> Bool {
-        let savedPreference = UserDefaults.standard.integer(forKey: PasswordPreferences.PasswordUserDefaultsKey + keyIdentifier)
+        let savedPreference = defaults.integer(forKey: PasswordPreferences.PasswordUserDefaultsKey + keyIdentifier)
         return savedPreference == PasswordSaveType.lock.rawValue
     }
-    
+
     func setPasswordPreference(saveType: PasswordSaveType, keyIdentifier: String) {
-        UserDefaults.standard.set(saveType.rawValue, forKey: PasswordPreferences.PasswordUserDefaultsKey + keyIdentifier)
+        defaults.set(saveType.rawValue, forKey: PasswordPreferences.PasswordUserDefaultsKey + keyIdentifier)
     }
-    
+
     func resetPasswordPreference(keyIdentifier: String) {
-        UserDefaults.standard.set(PasswordSaveType.none.rawValue, forKey: PasswordPreferences.PasswordUserDefaultsKey + keyIdentifier)
+        defaults.set(PasswordSaveType.none.rawValue, forKey: PasswordPreferences.PasswordUserDefaultsKey + keyIdentifier)
     }
-    
+
     func resetPasswordPreferenceForAll() {
-        for key in UserDefaults.standard.dictionaryRepresentation().keys {
+        for key in defaults.dictionaryRepresentation().keys {
             if key.starts(with: PasswordPreferences.PasswordUserDefaultsKey) {
-                UserDefaults.standard.removeObject(forKey: key)
+                defaults.removeObject(forKey: key)
             }
         }
     }

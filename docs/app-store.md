@@ -24,6 +24,9 @@ The app links to the same privacy policy and support page under **About**, which
   id (`io.github.sinf-ken.OrielOTP`). The Mac needs its own provisioning profile for the keychain access group.
 - Mac screenshots: `docs/screenshots/mac-accounts.png`, `mac-add-account.png` and `mac-ente-accounts.png` are
   2560 × 1600, an accepted Mac size (see [screenshots.md](screenshots.md)).
+- iPhone screenshot without a YubiKey: `docs/screenshots/accounts-without-yubikey.png`, made by
+  `ScreenshotTests.testWithoutAYubiKeyScreenshot` with the simulated key unplugged (`-DemoUnplugged YES`) and demo
+  accounts on the device (`-DemoDeviceAccounts YES`). Put it first if the listing leads with "YubiKey optional".
 - Category on the Mac: Utilities (`LSApplicationCategoryType` in `Authenticator/Info-macOS.plist`).
 
 ## App Privacy
@@ -32,7 +35,7 @@ The privacy manifests (`Authenticator/PrivacyInfo.xcprivacy`, `TokenExtension/Pr
 `AutoFillExtension/PrivacyInfo.xcprivacy`, `OrielOTPWatch/PrivacyInfo.xcprivacy`) declare no tracking and no collected
 data types. The required-reason APIs are `UserDefaults`: `CA92.1` for the app's own settings, and `1C8F.1` for the
 app group the app shares with the smart card and AutoFill extensions, and the system boot time: `35F9.1` in the app and
-the AutoFill extension, to measure the wait after too many wrong app lock attempts. The watch app uses only the keychain and WatchConnectivity, so its manifest lists no APIs. The Mac
+the AutoFill extension, to measure the wait after too many wrong app lock attempts. The watch app declares `UserDefaults` with `CA92.1`, for its own record of what is still to be deleted. The Mac
 app uses the same manifest as the iOS app; it adds no other required-reason APIs (the pasteboard, ScreenCaptureKit,
 notifications and login item aren't on the list). Reading a QR code from the screen happens on the Mac and the
 picture isn't kept or sent.
@@ -98,7 +101,7 @@ Description:
 >
 > MAC AND APPLE WATCH
 > The Mac app reads the YubiKey over USB, and can copy codes from the menu bar. The Apple Watch app shows the codes
-> of your time-based Ente Auth accounts on your wrist.
+> of your time-based accounts on your wrist.
 >
 > Oriel OTP is an independent fork of Yubico Authenticator and isn't affiliated with Yubico or Ente. It has no
 > analytics, advertising or tracking.
@@ -164,15 +167,16 @@ gives.
 > The app lock is off by default, so the app opens without a code. It can be turned on under Configuration > App
 > lock.
 >
-> Apple Watch: the watch app shows codes for the Ente Auth accounts only; it doesn't use the YubiKey. To test it,
-> on the iPhone choose **Sync from Ente Auth** in the account list menu, turn on **Stay signed in**, sign in with
-> the demo account, then turn on **Show Ente Auth accounts on Apple Watch** (shown when a watch with the app is
-> paired). The demo accounts appear on the watch within a few seconds. Turning the switch off deletes them from the
-> watch.
+> Apple Watch: the watch app shows codes for the accounts on the iPhone and in Ente Auth; it doesn't use the
+> YubiKey. To test it, add an account with **Add account** and **This device**, or choose **Sync from Ente Auth** in
+> the account list menu, turn on **Stay signed in** and sign in with the demo account. Then open **Configuration** and
+> turn on **Show accounts on Apple Watch** (shown when a watch with the app is paired). The accounts appear on the
+> watch within a few seconds. Turning the switch off deletes them from the watch.
 >
-> AutoFill: the app includes an AutoFill extension that fills in the codes of Ente Auth accounts in Safari and other
-> apps; it doesn't use the YubiKey. To test it, choose **Sync from Ente Auth** in the account list menu, turn on **Stay
-> signed in** and sign in with the demo account. Under Configuration > AutoFill, tap **Turn on AutoFill** and turn on
+> AutoFill: the app includes an AutoFill extension that fills in the codes of accounts in Ente Auth and on this device
+> in Safari and other apps; it doesn't use the YubiKey. To test it, add an account with **Add account** and **This
+> device**, or choose **Sync from Ente Auth** in the account list menu, turn on **Stay signed in** and sign in with the
+> demo account. Under Configuration > AutoFill, tap **Turn on AutoFill** and turn on
 > Oriel OTP in the system's AutoFill settings if asked. Then open a page with a verification code field in Safari, on
 > a website in the account's details (**AutoFill websites** on the account changes them), and choose the suggested
 > code above the keyboard. Codes of accounts on the YubiKey aren't offered.

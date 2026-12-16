@@ -34,7 +34,7 @@ final class ConnectionManager {
 
     private(set) var wiredConnection: SmartCardConnection?
     #if os(iOS)
-    private(set) var nfcConnection: NFCSmartCardConnection?
+        private(set) var nfcConnection: NFCSmartCardConnection?
     #endif
 
     private struct Subscriber {
@@ -50,28 +50,28 @@ final class ConnectionManager {
     private var isWiredSuspended = false
     private var resumeWiredLoop: CheckedContinuation<Void, Never>?
     #if os(iOS)
-    private var nfcCloseWaiters: [CheckedContinuation<Error?, Never>] = []
-    // The NFC sheet being presented, shared by callers asking for a connection while it's up.
-    private var pendingNFCConnection: Task<NFCSmartCardConnection, Error>?
+        private var nfcCloseWaiters: [CheckedContinuation<Error?, Never>] = []
+        // The NFC sheet being presented, shared by callers asking for a connection while it's up.
+        private var pendingNFCConnection: Task<NFCSmartCardConnection, Error>?
     #endif
 
     nonisolated private convenience init() {
         #if DEBUG && (targetEnvironment(simulator) || os(macOS))
-        // There are no USB smart card slots in the simulator and YubiKit asserts when it can't find any,
-        // so debug builds connect to a simulated YubiKey instead.
-        if SimulatedYubiKey.isEnabled {
-            self.init(makeWiredConnection: { await SimulatedYubiKey.nextConnection() })
-            return
-        }
+            // There are no USB smart card slots in the simulator and YubiKit asserts when it can't find any,
+            // so debug builds connect to a simulated YubiKey instead.
+            if SimulatedYubiKey.isEnabled {
+                self.init(makeWiredConnection: { await SimulatedYubiKey.nextConnection() })
+                return
+            }
         #endif
         #if targetEnvironment(simulator)
-        self.init(makeWiredConnection: nil)
-        #else
-        if DeviceCapabilities.hasLightningPort {
             self.init(makeWiredConnection: nil)
-        } else {
-            self.init(makeWiredConnection: { try await WiredSmartCardConnection.makeConnection() })
-        }
+        #else
+            if DeviceCapabilities.hasLightningPort {
+                self.init(makeWiredConnection: nil)
+            } else {
+                self.init(makeWiredConnection: { try await WiredSmartCardConnection.makeConnection() })
+            }
         #endif
     }
 
@@ -181,165 +181,166 @@ final class ConnectionManager {
 
     #if os(iOS)
 
-    /// Returns the open NFC connection, or presents the NFC sheet and waits for a YubiKey.
-    ///
-    /// Callers arriving while the sheet is presented wait for the same connection instead of failing as busy.
-    func nfcConnection(alertMessage: String? = nil) async throws -> NFCSmartCardConnection {
-        if let nfcConnection { return nfcConnection }
-        if let pendingNFCConnection { return try await pendingNFCConnection.value }
-        guard DeviceCapabilities.supportsNFC else { throw SmartCardConnectionError.unsupported }
-        let message = alertMessage ?? String(localized: "Scan your YubiKey", comment: "iOS NFC alert scan")
-        let pending = Task { try await NFCSmartCardConnection(alertMessage: message) }
-        pendingNFCConnection = pending
-        defer { pendingNFCConnection = nil }
-        let connection = try await withTaskCancellationHandler {
-            try await pending.value
-        } onCancel: {
-            pending.cancel()
+        /// Returns the open NFC connection, or presents the NFC sheet and waits for a YubiKey.
+        ///
+        /// Callers arriving while the sheet is presented wait for the same connection instead of failing as busy.
+        func nfcConnection(alertMessage: String? = nil) async throws -> NFCSmartCardConnection {
+            if let nfcConnection { return nfcConnection }
+            if let pendingNFCConnection { return try await pendingNFCConnection.value }
+            guard DeviceCapabilities.supportsNFC else { throw SmartCardConnectionError.unsupported }
+            let message = alertMessage ?? String(localized: "Scan your YubiKey", comment: "iOS NFC alert scan")
+            let pending = Task { try await NFCSmartCardConnection(alertMessage: message) }
+            pendingNFCConnection = pending
+            defer { pendingNFCConnection = nil }
+            let connection = try await withTaskCancellationHandler {
+                try await pending.value
+            } onCancel: {
+                pending.cancel()
+            }
+            Logger.connection.debug("ConnectionManager: NFC connection")
+            nfcConnection = connection
+            Task {
+                let error = await connection.waitUntilClosed()
+                Logger.connection.debug("ConnectionManager: NFC connection closed, error: \(String(describing: error))")
+                nfcConnection = nil
+                nfcCloseWaiters.forEach { $0.resume(returning: error) }
+                nfcCloseWaiters.removeAll()
+            }
+            return connection
         }
-        Logger.connection.debug("ConnectionManager: NFC connection")
-        nfcConnection = connection
-        Task {
-            let error = await connection.waitUntilClosed()
-            Logger.connection.debug("ConnectionManager: NFC connection closed, error: \(String(describing: error))")
-            nfcConnection = nil
-            nfcCloseWaiters.forEach { $0.resume(returning: error) }
-            nfcCloseWaiters.removeAll()
-        }
-        return connection
-    }
 
-    /// Returns the wired connection if there is one, otherwise an NFC connection. Without NFC it waits for
-    /// a YubiKey to be inserted.
-    func anyConnection(alertMessage: String? = nil) async throws -> SmartCardConnection {
-        if let wiredConnection { return wiredConnection }
-        if DeviceCapabilities.supportsNFC {
-            return try await nfcConnection(alertMessage: alertMessage)
+        /// Returns the wired connection if there is one, otherwise an NFC connection. Without NFC it waits for
+        /// a YubiKey to be inserted.
+        func anyConnection(alertMessage: String? = nil) async throws -> SmartCardConnection {
+            if let wiredConnection { return wiredConnection }
+            if DeviceCapabilities.supportsNFC {
+                return try await nfcConnection(alertMessage: alertMessage)
+            }
+            return try await nextWiredConnection()
         }
-        return try await nextWiredConnection()
-    }
 
-    /// Waits until the connection closes and returns the error it was closed with, if any.
-    func waitUntilClosed(_ connection: SmartCardConnection) async -> Error? {
-        guard connection is NFCSmartCardConnection else {
-            return await connection.waitUntilClosed()
+        /// Waits until the connection closes and returns the error it was closed with, if any.
+        func waitUntilClosed(_ connection: SmartCardConnection) async -> Error? {
+            guard connection is NFCSmartCardConnection else {
+                return await connection.waitUntilClosed()
+            }
+            guard nfcConnection != nil else { return nil }
+            return await withCheckedContinuation { nfcCloseWaiters.append($0) }
         }
-        guard nfcConnection != nil else { return nil }
-        return await withCheckedContinuation { nfcCloseWaiters.append($0) }
-    }
 
-    /// Closes the NFC connection showing a success message in the NFC sheet.
-    nonisolated func closeNFC(message: String? = nil) {
-        Task { @MainActor in
-            await ConnectionManager.shared.nfcConnection?.close(message: message ?? String(localized: "Success", comment: "iOS NFC alert default success message"))
+        /// Closes the NFC connection showing a success message in the NFC sheet.
+        nonisolated func closeNFC(message: String? = nil) {
+            Task { @MainActor in
+                await ConnectionManager.shared.nfcConnection?.close(
+                    message: message ?? String(localized: "Success", comment: "iOS NFC alert default success message"))
+            }
         }
-    }
 
-    /// Closes the NFC connection showing an error message in the NFC sheet.
-    nonisolated func closeNFC(errorMessage: String) {
-        Task { @MainActor in
-            await ConnectionManager.shared.nfcConnection?.close(error: NFCErrorMessage(errorDescription: errorMessage))
+        /// Closes the NFC connection showing an error message in the NFC sheet.
+        nonisolated func closeNFC(errorMessage: String) {
+            Task { @MainActor in
+                await ConnectionManager.shared.nfcConnection?.close(error: NFCErrorMessage(errorDescription: errorMessage))
+            }
         }
-    }
     #else
-    // The Mac has no NFC, so the YubiKey is always wired.
+        // The Mac has no NFC, so the YubiKey is always wired.
 
-    func nfcConnection(alertMessage: String? = nil) async throws -> SmartCardConnection {
-        throw SmartCardConnectionError.unsupported
-    }
+        func nfcConnection(alertMessage: String? = nil) async throws -> SmartCardConnection {
+            throw SmartCardConnectionError.unsupported
+        }
 
-    func anyConnection(alertMessage: String? = nil) async throws -> SmartCardConnection {
-        if let wiredConnection { return wiredConnection }
-        return try await nextWiredConnection()
-    }
+        func anyConnection(alertMessage: String? = nil) async throws -> SmartCardConnection {
+            if let wiredConnection { return wiredConnection }
+            return try await nextWiredConnection()
+        }
 
-    func waitUntilClosed(_ connection: SmartCardConnection) async -> Error? {
-        await connection.waitUntilClosed()
-    }
+        func waitUntilClosed(_ connection: SmartCardConnection) async -> Error? {
+            await connection.waitUntilClosed()
+        }
 
-    nonisolated func closeNFC(message: String? = nil) {}
+        nonisolated func closeNFC(message: String? = nil) {}
 
-    nonisolated func closeNFC(errorMessage: String) {}
+        nonisolated func closeNFC(errorMessage: String) {}
     #endif
 }
 
 #if os(macOS)
-// MARK: - FIDO over USB HID
+    // MARK: - FIDO over USB HID
 
-// A USB YubiKey's smart card interface can't reach the FIDO application, so the Mac uses the key's HID interface.
-extension ConnectionManager {
+    // A USB YubiKey's smart card interface can't reach the FIDO application, so the Mac uses the key's HID interface.
+    extension ConnectionManager {
 
-    /// Opens the HID FIDO interface of the YubiKey with the given device info.
-    ///
-    /// With several YubiKeys plugged in, the serial number of each one is read over its HID interface so FIDO
-    /// changes go to the key the app is showing.
-    func fidoConnection(matching deviceInfo: DeviceInfo?) async throws -> HIDFIDOConnection {
-        let devices = try await HIDFIDOConnection.availableDevices()
-        // A key only reports its serial number when configured to, leaving nothing to match on.
-        guard let serialNumber = deviceInfo?.serialNumber, serialNumber != 0 else {
-            guard devices.count <= 1 else { throw FidoViewModelError.severalKeys }
-            guard let device = devices.first else { throw FidoViewModelError.fidoNotFound }
-            return try await HIDFIDOConnection(device: device)
-        }
-        var lastError: Error = FidoViewModelError.fidoNotFound
-        for device in devices {
-            do {
-                let connection = try await HIDFIDOConnection(device: device)
-                do {
-                    if try await Management.Session.makeSession(connection: connection).getDeviceInfo().serialNumber == serialNumber {
-                        Logger.connection.debug("ConnectionManager: FIDO interface at USB location \(device.locationID)")
-                        return connection
-                    }
-                } catch {
-                    await connection.close(error: nil)
-                    throw error
-                }
-                await connection.close(error: nil)
-            } catch {
-                lastError = error
-            }
-        }
-        throw lastError
-    }
-
-    /// The USB locations of the YubiKeys with a HID FIDO interface.
-    func fidoLocationIDs() async throws -> Set<Int> {
-        Set(try await HIDFIDOConnection.availableDevices().map(\.locationID))
-    }
-
-    /// Waits until the YubiKey at the given USB location is unplugged.
-    func waitForFIDORemoval(locationID: Int) async throws {
-        while try await fidoLocationIDs().contains(locationID) {
-            try await Task.sleep(for: .milliseconds(250))
-        }
-    }
-
-    /// Waits for a YubiKey to be plugged in at a USB location other than the given ones, and opens its HID
-    /// FIDO interface.
-    func waitForFIDOInsertion(excluding locationIDs: Set<Int>) async throws -> HIDFIDOConnection {
-        while true {
-            if let device = try await HIDFIDOConnection.availableDevices().first(where: { !locationIDs.contains($0.locationID) }) {
+        /// Opens the HID FIDO interface of the YubiKey with the given device info.
+        ///
+        /// With several YubiKeys plugged in, the serial number of each one is read over its HID interface so FIDO
+        /// changes go to the key the app is showing.
+        func fidoConnection(matching deviceInfo: DeviceInfo?) async throws -> HIDFIDOConnection {
+            let devices = try await HIDFIDOConnection.availableDevices()
+            // A key only reports its serial number when configured to, leaving nothing to match on.
+            guard let serialNumber = deviceInfo?.serialNumber, serialNumber != 0 else {
+                guard devices.count <= 1 else { throw FidoViewModelError.severalKeys }
+                guard let device = devices.first else { throw FidoViewModelError.fidoNotFound }
                 return try await HIDFIDOConnection(device: device)
             }
-            try await Task.sleep(for: .milliseconds(250))
+            var lastError: Error = FidoViewModelError.fidoNotFound
+            for device in devices {
+                do {
+                    let connection = try await HIDFIDOConnection(device: device)
+                    do {
+                        if try await Management.Session.makeSession(connection: connection).getDeviceInfo().serialNumber == serialNumber {
+                            Logger.connection.debug("ConnectionManager: FIDO interface at USB location \(device.locationID)")
+                            return connection
+                        }
+                    } catch {
+                        await connection.close(error: nil)
+                        throw error
+                    }
+                    await connection.close(error: nil)
+                } catch {
+                    lastError = error
+                }
+            }
+            throw lastError
+        }
+
+        /// The USB locations of the YubiKeys with a HID FIDO interface.
+        func fidoLocationIDs() async throws -> Set<Int> {
+            Set(try await HIDFIDOConnection.availableDevices().map(\.locationID))
+        }
+
+        /// Waits until the YubiKey at the given USB location is unplugged.
+        func waitForFIDORemoval(locationID: Int) async throws {
+            while try await fidoLocationIDs().contains(locationID) {
+                try await Task.sleep(for: .milliseconds(250))
+            }
+        }
+
+        /// Waits for a YubiKey to be plugged in at a USB location other than the given ones, and opens its HID
+        /// FIDO interface.
+        func waitForFIDOInsertion(excluding locationIDs: Set<Int>) async throws -> HIDFIDOConnection {
+            while true {
+                if let device = try await HIDFIDOConnection.availableDevices().first(where: { !locationIDs.contains($0.locationID) }) {
+                    return try await HIDFIDOConnection(device: device)
+                }
+                try await Task.sleep(for: .milliseconds(250))
+            }
         }
     }
-}
 #endif
 
 #if os(iOS)
-/// An error whose description is shown in the NFC sheet when it's closed.
-private struct NFCErrorMessage: LocalizedError {
-    let errorDescription: String?
-}
+    /// An error whose description is shown in the NFC sheet when it's closed.
+    private struct NFCErrorMessage: LocalizedError {
+        let errorDescription: String?
+    }
 #endif
 
 extension SmartCardConnection {
     var isNFC: Bool {
         #if os(iOS)
-        self is NFCSmartCardConnection
+            self is NFCSmartCardConnection
         #else
-        false
+            false
         #endif
     }
 }

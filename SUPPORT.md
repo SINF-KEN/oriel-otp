@@ -59,10 +59,12 @@ already on the key, set up two-factor authentication again in the service's sett
 way works at any time: **Copy to YubiKey** or **Move to YubiKey** on an Ente Auth account.
 
 **I forgot my app lock code or password.**
-It can't be recovered or reset. Delete the app and install it again, then confirm with Face ID, Touch ID or your
-device passcode, which removes the lock. The accounts are on your YubiKey and in Ente Auth, not only in the app: sign
-in to Ente Auth again to get those back. After too many wrong attempts the app makes you wait before the next one, up
-to an hour. Restarting the device starts the wait over.
+It can't be recovered or reset. The only way back in is to delete the app and install it again, then confirm with
+Face ID, Touch ID or your device passcode, which removes the lock. **Deleting the app deletes the accounts saved to
+This device**, which have no other copy. Accounts on a YubiKey or in Ente Auth stay there: sign in to Ente Auth again
+to get those back. Before deleting the app, wait out the delay and try the codes or passwords you may have used:
+after too many wrong attempts the app makes you wait before the next one, doubling up to 24 hours, and restarting
+the device starts the wait over. If you get back in, move the accounts on this device to Ente Auth or a YubiKey.
 
 **Another app can't use the certificate on my YubiKey.**
 Under **Configuration > Smart card extension**, add the certificate to the device and allow notifications. When an
@@ -120,11 +122,12 @@ The Mac app reads the YubiKey over USB: plug it in and the codes appear. It does
 
 ## Apple Watch
 
-The watch app shows the codes of your time-based Ente Auth accounts, without the iPhone nearby. It can't reach a
-YubiKey, so accounts that are only on the key aren't shown, nor are counter-based (HOTP) accounts.
+The watch app shows the codes of your time-based accounts on the iPhone and in Ente Auth, without the iPhone nearby.
+It can't reach a YubiKey, so accounts that are only on the key aren't shown, nor are counter-based (HOTP) accounts.
 
-To turn it on, choose **Sync from Ente Auth** on the iPhone, sign in with **Stay signed in** on, and turn on **Show
-Ente Auth accounts on Apple Watch**. Turning it off or signing out deletes the accounts from the watch.
+To turn it on, open **Configuration** on the iPhone and turn on **Show accounts on Apple Watch**. Ente Auth accounts
+are included while you stay signed in to Ente (**Stay signed in**). Turning it off deletes the accounts from the
+watch; signing out of Ente deletes the Ente Auth ones.
 
 ## Privacy
 

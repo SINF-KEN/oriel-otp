@@ -39,11 +39,12 @@ import Foundation
     extension WCSession: WatchSession {}
 #endif
 
-/// Sends the Ente Auth accounts to the Apple Watch app, which keeps them and calculates the codes itself.
+/// Sends the time-based accounts on this device and in Ente Auth to the Apple Watch app, which keeps them and
+/// calculates the codes itself. `EnteCloud.updateWatch` puts them together.
 ///
-/// Opt in: nothing is sent until the user turns on **Show Ente Auth accounts on Apple Watch**. The accounts are sent
-/// whenever they are synced from Ente with the saved session. Turning it off or signing out of Ente sends an empty
-/// list, which makes the watch delete everything.
+/// Opt in: nothing is sent until the user turns on **Show accounts on Apple Watch** in Configuration. The accounts are
+/// sent whenever they change or are synced from Ente. Turning it off, or having no accounts left, sends an empty list,
+/// which makes the watch delete everything.
 ///
 /// The system keeps the latest application context on disk on both devices, so the accounts are sealed with a
 /// `WatchSyncKey` kept in this device's keychain, which the watch gets with `sendMessage`. A new key is made after the
@@ -56,6 +57,9 @@ import Foundation
 
     nonisolated private static let enabledKey = "Watch.ShowEnteAccounts"
     private static let pendingClearKey = "Watch.PendingClear"
+    /// Set once the switch has been on. From then on, while it is off, every activation tells the watch to delete its
+    /// accounts: with two paired watches only the active one gets the context sent when the switch is turned off.
+    private static let wasEnabledKey = "Watch.WasEnabled"
     /// The key must be deleted before another is used, deleting it failed while the iPhone was locked.
     nonisolated private static let pendingRotationKey = "Watch.PendingKeyRotation"
 
@@ -75,7 +79,7 @@ import Foundation
     #if os(iOS)
         init(
             session: (any WatchSession)? = WCSession.isSupported() ? WCSession.default : nil,
-            keyItem: any WatchKeychainItem = SystemKeychainItem(service: "OrielOTP.WatchSyncKey", account: "key"),
+            keyItem: any WatchKeychainItem = KeychainItem(service: KeychainService.watchSyncKey, account: "key"),
             defaults: UserDefaults = .standard
         ) {
             self.session = session
@@ -103,6 +107,7 @@ import Foundation
     func enable() {
         isEnabled = true
         defaults.set(true, forKey: Self.enabledKey)
+        defaults.set(true, forKey: Self.wasEnabledKey)
     }
 
     /// Turns the switch off and tells the watch to delete the accounts.
@@ -110,6 +115,7 @@ import Foundation
         guard isEnabled || defaults.bool(forKey: Self.pendingClearKey) else { return }
         isEnabled = false
         defaults.removeObject(forKey: Self.enabledKey)
+        defaults.set(true, forKey: Self.wasEnabledKey)
         unsentAccounts = nil
         if update([]) {
             defaults.removeObject(forKey: Self.pendingClearKey)
@@ -210,7 +216,9 @@ import Foundation
         func sessionStateChanged() {
             guard let session else { return }
             isWatchAvailable = session.activationState == .activated && session.isPaired && session.isWatchAppInstalled
-            if !isEnabled && defaults.bool(forKey: Self.pendingClearKey) && update([]) {
+            // Also without a clear pending: the watch that is active now may not be the one that got the last one.
+            let clears = defaults.bool(forKey: Self.pendingClearKey) || defaults.bool(forKey: Self.wasEnabledKey)
+            if !isEnabled && clears && update([]) {
                 defaults.removeObject(forKey: Self.pendingClearKey)
             }
             if isEnabled, let unsentAccounts, update(unsentAccounts) {
