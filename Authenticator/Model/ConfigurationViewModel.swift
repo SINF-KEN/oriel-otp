@@ -36,11 +36,14 @@ import YubiKit
             resetDeviceInfoTask = nil
             if deviceInfo == nil {
                 oathStorage = nil
+                deviceName = nil
             }
         }
     }
     /// Nil until it's been read, or when the YubiKey's OATH application is turned off.
     var oathStorage: OATHStorage?
+    /// The YubiKey's product name, nil if it couldn't be read.
+    private(set) var deviceName: String?
 
     @ObservationIgnored var resetDeviceInfoTask: Task<Void, Never>?
     @ObservationIgnored private var wiredConnectionsTask: Task<Void, Never>?
@@ -61,9 +64,7 @@ import YubiKit
                 }
                 Logger.connection.debug("ConfigurationViewModel: got wired connection")
                 do {
-                    let deviceInfo = try await connection.managementSession().getDeviceInfo()
-                    self.deviceInfo = deviceInfo
-                    self.oathStorage = await Self.oathStorage(connection: connection, deviceInfo: deviceInfo)
+                    try await self.readDevice(connection)
                 } catch {
                     Logger.connection.error("ConfigurationviewModel: got error: \(error)")
                 }
@@ -84,9 +85,7 @@ import YubiKit
         Task {
             do {
                 let connection = try await ConnectionManager.shared.anyConnection()
-                let deviceInfo = try await connection.managementSession().getDeviceInfo()
-                self.deviceInfo = deviceInfo
-                self.oathStorage = await Self.oathStorage(connection: connection, deviceInfo: deviceInfo)
+                try await readDevice(connection)
                 ConnectionManager.shared.closeNFC(
                     message: String(localized: "Configuration read", comment: "NFC connection stopped message."))
             } catch  where error.isNFCCancelledByUser {
@@ -123,6 +122,14 @@ import YubiKit
             Logger.connection.error("ConfigurationViewModel: couldn't read the OATH storage: \(error)")
             return nil
         }
+    }
+
+    private func readDevice(_ connection: SmartCardConnection) async throws {
+        // Discovery can select applications on the connection, so read the snapshot before opening OATH.
+        let key = try await YubiKey(connection: connection)
+        deviceName = key.deviceName
+        deviceInfo = key.deviceInfo
+        oathStorage = await Self.oathStorage(connection: connection, deviceInfo: key.deviceInfo)
     }
 
     deinit {

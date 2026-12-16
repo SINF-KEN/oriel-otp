@@ -22,6 +22,21 @@ import YubiKit
 
 struct YubiKitExtensionsTests {
 
+    #if os(macOS)
+        @Test(arguments: [
+            (UInt(123), UInt(123), true, true),
+            (123, 123, false, true),
+            (123, 456, true, false),
+            (123, 0, true, false),
+            (0, 123, true, false),
+            (0, 0, true, true),
+            (0, 0, false, false)
+        ])
+        func matchesResetKey(serial: UInt, reinserted: UInt, samePort: Bool, expected: Bool) {
+            #expect(FIDOResetViewModel.matchesResetKey(serial: serial, reinsertedSerial: reinserted, samePort: samePort) == expected)
+        }
+    #endif
+
     @Test(arguments: [
         ("4.1.1", "3.3.3"),
         ("3.4.1", "3.1.4"),
@@ -31,6 +46,17 @@ struct YubiKitExtensionsTests {
         let newer = try #require(Version(newer))
         let older = try #require(Version(older))
         #expect(newer > older)
+    }
+
+    @Test(arguments: [
+        (DeviceInfo.VersionQualifier.ReleaseType.alpha, UInt32(1), "5.8.0-alpha.1"),
+        (.beta, 2, "5.8.0-beta.2"),
+        (.final, 0, "5.8.0"),
+        (.final, 3, "5.8.0")
+    ])
+    func firmwareDescription(releaseType: DeviceInfo.VersionQualifier.ReleaseType, iteration: UInt32, expected: String) throws {
+        let version = try #require(Version("5.8.0"))
+        #expect(DeviceInfo.firmwareDescription(version: version, releaseType: releaseType, iteration: iteration) == expected)
     }
 
     @Test func versionEquality() throws {

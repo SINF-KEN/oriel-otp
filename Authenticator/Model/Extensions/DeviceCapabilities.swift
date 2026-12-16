@@ -40,6 +40,15 @@ enum DeviceCapabilities {
         #endif
     }
 
+    /// FIDO can be managed: over NFC on iOS, which can't reach FIDO over USB, and over USB HID on the Mac.
+    static var supportsFIDO: Bool {
+        #if os(macOS)
+            return true
+        #else
+            return supportsNFC
+        #endif
+    }
+
     /// Every Lightning-equipped model that can install iOS/iPadOS 18, the app's oldest. The app doesn't
     /// declare the MFi accessory protocol of Lightning YubiKeys, so these devices only connect to YubiKeys over NFC.
     nonisolated static let hasLightningPort: Bool = {
