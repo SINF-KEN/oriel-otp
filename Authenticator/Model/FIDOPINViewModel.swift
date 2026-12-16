@@ -21,7 +21,7 @@ import YubiKit
 
 enum FidoViewModelError: Error, LocalizedError {
 
-    case usbNotSupported, locked, pinsDoNotMatch, severalKeys, fidoNotFound
+    case usbNotSupported, locked, pinsDoNotMatch, severalKeys, fidoNotFound, differentKey, resetIncomplete
 
     public var errorDescription: String? {
         switch self {
@@ -35,6 +35,10 @@ enum FidoViewModelError: Error, LocalizedError {
             return String(localized: "More than one YubiKey is connected. Unplug the others to manage FIDO.")
         case .fidoNotFound:
             return String(localized: "Couldn't reach the FIDO application of this YubiKey. It may be turned off over USB.")
+        case .differentKey:
+            return String(localized: "Plug the original YubiKey back into the same USB port and try again.")
+        case .resetIncomplete:
+            return String(localized: "Unknown error")
         }
     }
 }

@@ -11669,6 +11669,34 @@
         }
       }
     },
+    "Plug the original YubiKey back into the same USB port and try again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Stecke den ursprünglichen YubiKey wieder in denselben USB-Anschluss und versuche es erneut."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rebranchez la YubiKey d’origine sur le même port USB et réessayez."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "元のYubiKeyを同じUSBポートに挿し直して、もう一度お試しください。"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zapojte pôvodný kľúč YubiKey späť do toho istého portu USB a skúste to znova."
+          }
+        }
+      }
+    },
     "Plug your YubiKey back in." : {
       "comment" : "FIDO reset view",
       "localizations" : {

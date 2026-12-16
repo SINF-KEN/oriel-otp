@@ -63,7 +63,8 @@ import YubiKit
                 switch connection {
                 case is USBSmartCardConnection:
                     #if os(macOS)
-                        await resetUSB(deviceInfo: await connection.deviceInfo())
+                        let key = try await YubiKey(connection: connection)
+                        await resetUSB(deviceInfo: key.deviceInfo)
                     #else
                         state = .error(FidoViewModelError.usbNotSupported)
                     #endif
@@ -115,7 +116,12 @@ import YubiKit
 
 #if os(macOS)
     extension FIDOResetViewModel {
-        private func resetUSB(deviceInfo: DeviceInfo?) async {
+        // A key with a hidden serial number can only be tracked by its USB port.
+        nonisolated static func matchesResetKey(serial: UInt, reinsertedSerial: UInt, samePort: Bool) -> Bool {
+            serial == reinsertedSerial && (serial != 0 || samePort)
+        }
+
+        private func resetUSB(deviceInfo: DeviceInfo) async {
             do {
                 let current = try await ConnectionManager.shared.fidoConnection(matching: deviceInfo)
                 let locationID = current.device.locationID
@@ -126,18 +132,34 @@ import YubiKit
                 state = .insertKey
                 let connection = try await ConnectionManager.shared.waitForFIDOInsertion(excluding: otherLocationIDs)
                 do {
+                    let key = try await YubiKey(connection: connection)
+                    guard
+                        Self.matchesResetKey(
+                            serial: deviceInfo.serialNumber, reinsertedSerial: key.deviceInfo.serialNumber,
+                            samePort: connection.device.locationID == locationID)
+                    else {
+                        throw FidoViewModelError.differentKey
+                    }
                     let session = try await CTAP2.Session.makeSession(connection: connection)
+                    try Task.checkCancellation()
                     for try await status in await session.reset() {
-                        if case .waitingForUser = status {
+                        switch status {
+                        case .waitingForUser:
                             state = .touchKey
+                        case .finished:
+                            await connection.close(error: nil)
+                            state = .success
+                            return
+                        default:
+                            break
                         }
                     }
-                    await connection.close(error: nil)
+                    try Task.checkCancellation()
+                    throw FidoViewModelError.resetIncomplete
                 } catch {
                     await connection.close(error: nil)
                     throw error
                 }
-                state = .success
             } catch is CancellationError {
                 // The user left the reset view.
             } catch {

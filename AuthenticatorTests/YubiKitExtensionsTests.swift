@@ -22,6 +22,21 @@ import YubiKit
 
 struct YubiKitExtensionsTests {
 
+    #if os(macOS)
+        @Test(arguments: [
+            (UInt(123), UInt(123), true, true),
+            (123, 123, false, true),
+            (123, 456, true, false),
+            (123, 0, true, false),
+            (0, 123, true, false),
+            (0, 0, true, true),
+            (0, 0, false, false)
+        ])
+        func matchesResetKey(serial: UInt, reinserted: UInt, samePort: Bool, expected: Bool) {
+            #expect(FIDOResetViewModel.matchesResetKey(serial: serial, reinsertedSerial: reinserted, samePort: samePort) == expected)
+        }
+    #endif
+
     @Test(arguments: [
         ("4.1.1", "3.3.3"),
         ("3.4.1", "3.1.4"),
