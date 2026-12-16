@@ -36,6 +36,7 @@ import YubiKit
             resetDeviceInfoTask = nil
             if deviceInfo == nil {
                 oathStorage = nil
+                deviceName = nil
             }
         }
     }
@@ -124,12 +125,11 @@ import YubiKit
     }
 
     private func readDevice(_ connection: SmartCardConnection) async throws {
-        // Reading the name selects applications on the connection, so it comes before the session.
-        let deviceName = try? await connection.deviceName
-        let deviceInfo = try await connection.managementSession().getDeviceInfo()
-        self.deviceName = deviceName
-        self.deviceInfo = deviceInfo
-        self.oathStorage = await Self.oathStorage(connection: connection, deviceInfo: deviceInfo)
+        // Discovery can select applications on the connection, so read the snapshot before opening OATH.
+        let key = try await YubiKey(connection: connection)
+        deviceName = key.deviceName
+        deviceInfo = key.deviceInfo
+        oathStorage = await Self.oathStorage(connection: connection, deviceInfo: key.deviceInfo)
     }
 
     deinit {
